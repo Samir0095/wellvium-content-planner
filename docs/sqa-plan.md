@@ -96,4 +96,8 @@
 | **FR-23** | Executive Dashboard summary & widgets | Dashboard Service & View | `src/services/dashboardService.ts`, `src/app/dashboard/page.tsx` | TC-14 |
 | **FR-24** | Observer notifications on status changes | Observer Pattern | `src/patterns/observer/*`, `src/services/ideaService.ts` | TC-21 |
 | **FR-25** | Observer deadline reminders without duplicates | Observer Pattern + `dedupeKey` | `src/patterns/observer/InAppNotificationObserver.ts`, `src/services/dashboardService.ts` | TC-22 |
-| **NFR-01..NFR-07** | Usability, MVC, Reliability, Perf, Integrity, Validation, Portability | Cross-cutting Architecture & Schema | `src/**`, `prisma/schema.prisma`, `docs/**` | TC-02, TC-08, TC-10, TC-12, TC-14, TC-19, TC-23, TC-24 |
+| **FR-26** | Create, edit & delete publishing goals | Goal Module (MVC) | `src/models/goalModel.ts`, `src/services/goalService.ts`, `src/app/api/goals/route.ts`, `src/app/goals/page.tsx` | TC-28, TC-30 |
+| **FR-27** | Compute goal progress from published records | Goal Service | `src/services/goalService.ts` | TC-27, TC-28, TC-29 |
+| **FR-28** | Display 5-pillar balance breakdown | Goal Service & View | `src/services/goalService.ts`, `src/app/goals/page.tsx` | TC-29, TC-30 |
+| **FR-29** | Emit deduplicated `GOAL_ACHIEVED` notifications | Observer + Factory Method | `src/patterns/factory/*`, `src/patterns/observer/InAppNotificationObserver.ts`, `src/services/goalService.ts` | TC-25, TC-26, TC-29 |
+| **NFR-01..NFR-07** | Usability, MVC, Reliability, Perf, Integrity, Validation, Portability | Cross-cutting Architecture & Schema | `src/**`, `prisma/schema.prisma`, `docs/**` | TC-02, TC-08, TC-10, TC-12, TC-14, TC-19, TC-23, TC-24, TC-27 |

@@ -155,12 +155,24 @@ flowchart TB
    - `id` (Int, PK, autoincrement)
    - `contentIdeaId` (Int, nullable FK → `ContentIdea.id`, `onDelete: Cascade`)
    - `publicationId` (Int, nullable FK → `Publication.id`, `onDelete: Cascade`)
-   - `eventType` (String, required — `STATUS_CHANGED` | `DEADLINE_APPROACHING` | `PUBLISHED`)
-   - `dedupeKey` (String, nullable, `@unique` — prevents duplicate deadline reminders for the same publication window)
+   - `eventType` (String, required — `STATUS_CHANGED` | `DEADLINE_APPROACHING` | `PUBLICATION_PUBLISHED` | `GOAL_ACHIEVED`)
+   - `dedupeKey` (String, nullable, `@unique` — prevents duplicate deadline/goal reminders)
    - `title` (String, required)
    - `message` (String, required)
    - `isRead` (Boolean, default `false`)
    - `createdAt` (DateTime, default `now()`)
+
+6. **`PublishingGoal`** (Module 5: Weekly Publishing Goals & Pillar Balance)
+   - `id` (Int, PK, autoincrement)
+   - `title` (String, required)
+   - `category` (String, required — one of 5 Wellvium pillars or `"ALL"`)
+   - `platform` (String, required — one of 4 platforms or `"ALL"`)
+   - `targetCount` (Int, required — positive integer)
+   - `periodStart` (DateTime, required)
+   - `periodEnd` (DateTime, required)
+   - `notes` (String, default `""`)
+   - `createdAt` (DateTime, default `now()`)
+   - `updatedAt` (DateTime, `@updatedAt`)
 
 ### 3.2 Entity-Relationship (ER) Diagram
 
@@ -229,6 +241,19 @@ erDiagram
         string message
         boolean isRead
         datetime createdAt
+    }
+
+    PUBLISHING_GOAL {
+        int id PK
+        string title
+        string category
+        string platform
+        int targetCount
+        datetime periodStart
+        datetime periodEnd
+        string notes
+        datetime createdAt
+        datetime updatedAt
     }
 ```
 

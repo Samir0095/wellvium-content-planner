@@ -13,7 +13,7 @@
 This Software Requirements Specification (SRS) defines the functional, non-functional, interface, and constraint requirements for **Wellvium Content Planner**. It serves as the authoritative baseline for System Design, Implementation, Testing, and Software Quality Assurance (SQA).
 
 ### 1.2 Scope
-Wellvium Content Planner is a single-user, local web application for managing short-form health and wellness video production for the **Wellvium** brand across four platforms (**YouTube Shorts**, **Facebook Reels**, **Instagram Reels**, **TikTok**). The system comprises **exactly four primary functional modules**—Content Idea Management, Script Management, Publishing Tracker, and Performance Tracker—supported by an executive Dashboard, a State-Pattern production lifecycle, and an Observer-Pattern in-app notification system.
+Wellvium Content Planner is a single-user, local web application for managing short-form health and wellness video production for the **Wellvium** brand across four platforms (**YouTube Shorts**, **Facebook Reels**, **Instagram Reels**, **TikTok**). The system comprises **five primary functional modules**—Content Idea Management, Script Management, Publishing Tracker, Performance Tracker, and Publishing Goals & Pillar Balance—supported by an executive Dashboard, a State-Pattern production lifecycle, a Factory-Method notification creator, and an Observer-Pattern in-app notification system.
 
 ### 1.3 Definitions and Acronyms
 - **SRS:** Software Requirements Specification
@@ -45,7 +45,7 @@ Wellvium Content Planner is a standalone local full-stack TypeScript application
 
 ### 2.5 Design and Implementation Constraints
 - Must follow deliberate **MVC** separation across Models, Services, Controllers (Next.js Route Handlers), and Views (React/Next.js UI).
-- Must implement **exactly two** GoF design patterns: **State Pattern** and **Observer Pattern**.
+- Must implement **three** GoF design patterns across **two categories**: **State Pattern** (Behavioral), **Observer Pattern** (Behavioral), and **Factory Method Pattern** (Creational).
 - Must strictly exclude multi-user auth, AI generation/recommendations, external social APIs, email/SMS, and payments.
 
 ---
@@ -94,12 +94,20 @@ Wellvium Content Planner is a standalone local full-stack TypeScript application
 | **FR-21** | The system shall display platform-by-platform performance comparisons using Recharts visualizations, identify top-performing videos (by views and engagement rate), and clearly label all metrics as **Manually Entered**. |
 | **FR-22** | The system shall allow filtering analytics by `platform` and `date range` (start date and end date). |
 
-### 3.6 Dashboard & In-App Notifications (Observer Pattern)
+### 3.6 Dashboard & In-App Notifications (Observer & Factory Method Patterns)
 | ID | Requirement Description |
 | :--- | :--- |
 | **FR-23** | The system shall provide a Dashboard displaying summary cards for Total Content Ideas, Scripts Created, Upcoming Publications, and Published Videos, alongside Recent Content Activity, Upcoming Publishing Schedule, and a Simple Performance Summary. |
-| **FR-24** | Using the Observer Pattern, the system shall dispatch and persist local in-app notifications when content lifecycle status changes occur. |
+| **FR-24** | Using the Observer Pattern and Factory Method Pattern, the system shall construct and dispatch persistent local in-app notifications when content lifecycle status changes or goal milestones occur. |
 | **FR-25** | Using the Observer Pattern, the system shall evaluate upcoming publishing deadlines (e.g., publications scheduled within the next 24–48 hours) upon dashboard load/refresh, generate in-app reminder notifications without creating duplicates for the same publication deadline window, and allow marking notifications as read. |
+
+### 3.7 Module 5: Publishing Goals & Pillar Balance Tracker
+| ID | Requirement Description |
+| :--- | :--- |
+| **FR-26** | The system shall allow the user to create, edit, and delete publishing goals specifying a `title`, optional `category` filter (one of the 5 Wellvium pillars or `ALL`), optional `platform` filter (one of the 4 platforms or `ALL`), `targetCount` (positive integer), `periodStart`, `periodEnd`, and optional `notes`. |
+| **FR-27** | The system shall dynamically compute each goal's `currentCount`, `progressPercentage` (capped cleanly or calculated as `(currentCount / targetCount) * 100`), and `isAchieved` status by counting matching `PUBLISHED` publications within `[periodStart, periodEnd]`. |
+| **FR-28** | The system shall display a **Wellvium Pillar Balance** breakdown showing idea counts and published video counts across all five content categories so the creator can spot under-served topics. |
+| **FR-29** | When a goal reaches `currentCount >= targetCount`, the system shall emit a `GOAL_ACHIEVED` domain event via the Observer & Factory Method patterns (deduplicated via `dedupeKey`) so an in-app achievement notification is created once. |
 
 ---
 
@@ -132,9 +140,9 @@ Wellvium Content Planner is a standalone local full-stack TypeScript application
 ## 6. System Constraints & Scope Exclusions
 
 1. **Single-User Only:** No login, registration, roles, or multi-tenant isolation.
-2. **Strict Four-Module Boundary:** No additional top-level modules beyond Ideas, Scripts, Publishing, and Analytics (plus Dashboard).
+2. **Five-Module Architecture:** Ideas, Scripts, Publishing, Analytics, and Publishing Goals (plus Dashboard).
 3. **No AI & No Auto-Publishing:** Zero AI topic/script generation, zero AI recommendations, zero automated uploads.
-4. **Two Design Patterns Only:** Only **State** and **Observer** patterns are implemented.
+4. **Three Design Patterns Across Two Categories:** State (Behavioral), Observer (Behavioral), and Factory Method (Creational).
 
 ---
 
@@ -147,5 +155,6 @@ Wellvium Content Planner is a standalone local full-stack TypeScript application
 | **AC-03** | FR-09..FR-13 | Creating/updating a script persists narration and visual instructions, updates live word count and WPM-based duration accurately, and links cleanly to its `ContentIdea`. |
 | **AC-04** | FR-14..FR-18 | Selecting 3 platforms creates 3 distinct `Publication` DB rows; user can edit schedules, mark published with date & URL, and filter upcoming vs. published views. |
 | **AC-05** | FR-19..FR-22 | Entering metrics computes `((Likes + Comments + Shares) / Views) * 100` accurately, returns `0` when `Views = 0`, updates platform comparison charts and top videos, and filters by platform & date range with explicit "Manually Entered" notice. |
-| **AC-06** | FR-23..FR-25 | Dashboard displays accurate summary counts, recent activity, upcoming schedule, and Observer-generated status/deadline notifications without duplicate deadline alerts on repeated refreshes. |
-| **AC-07** | NFR-01..NFR-07 | Vitest unit/integration tests, React Testing Library component tests, and Playwright E2E workflows pass on local build without critical defects. |
+| **AC-06** | FR-23..FR-25 | Dashboard displays accurate summary counts, recent activity, upcoming schedule, and Observer/Factory-generated status/deadline notifications without duplicate deadline alerts on repeated refreshes. |
+| **AC-07** | NFR-01..NFR-07 | Vitest unit (with DB mocks), integration, React Testing Library component tests, and Playwright E2E workflows pass in CI and locally without critical defects. |
+| **AC-08** | FR-26..FR-29 | User can create/edit/delete publishing goals, view live progress from matching `PUBLISHED` publications, inspect 5-pillar balance counts, and receive deduplicated goal-achievement notifications. |

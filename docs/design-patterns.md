@@ -1,14 +1,17 @@
 # Design Patterns Documentation — Wellvium Content Planner
 
-**Version:** 1.0  
+**Version:** 2.0  
 **Date:** 2026-12-04  
-**Implemented Patterns:** Exactly Two (**State Pattern** and **Observer Pattern**)  
+**Implemented Patterns:** Three GoF Patterns across Two Categories (**State** [Behavioral], **Observer** [Behavioral], **Factory Method** [Creational])  
 
 ---
 
 ## 1. Design Pattern Selection Policy
 
-Per the project specification, Wellvium Content Planner implements **exactly two** GoF design patterns—**State** and **Observer**—because each addresses a genuine domain requirement. No extraneous patterns are added merely for demonstration.
+Wellvium Content Planner implements **three** GoF design patterns spanning **two categories** (**Behavioral** and **Creational**) to satisfy both domain modularity and the CSE 3206 course requirement:
+1. **State Pattern (Behavioral):** Manages strict `ContentIdea` lifecycle transitions.
+2. **Observer Pattern (Behavioral):** Decouples domain events from in-app notification persistence.
+3. **Factory Method Pattern (Creational):** Encapsulates creation of event-specific `Notification` payloads (`STATUS_CHANGED`, `PUBLICATION_PUBLISHED`, `DEADLINE_APPROACHING`, `GOAL_ACHIEVED`).
 
 ---
 
@@ -96,6 +99,10 @@ classDiagram
 2. **Script Creation Integration:** Saving a new script for an idea currently in `IDEA` automatically calls `IdeaService.transitionStatus(id, "SCRIPTED")` through `ContentStateContext`.
 3. **Publishing Integration:** Marking a `Publication` as `PUBLISHED` checks the parent idea's state via `ContentStateContext`; if in `READY_FOR_PUBLISHING`, it transitions cleanly to `PUBLISHED`.
 
+### 2.6 Alternative Rejected (State Pattern)
+- **Rejected Alternative:** Storing `status` as a plain string/enum and enforcing transitions with a single centralized `switch (currentStatus)` helper function or scattered `if/else` guards inside controllers.
+- **Why Rejected:** A monolithic `switch` mixes all state rules into one function that grows harder to test and audit, violates the Open/Closed Principle when adding a new state or state-specific metadata (such as `getAllowedTransitions()`), and risks duplicate transition checks across UI and API layers.
+
 ---
 
 ## 3. Observer Pattern — In-App Notifications
@@ -164,6 +171,78 @@ sequenceDiagram
     NotifRepo-->>Obs: Created (1st load) or Ignored (subsequent refresh)
 ```
 
-### 3.5 Where Patterns Are Implemented
+### 3.5 Alternative Rejected (Observer Pattern)
+- **Rejected Alternative:** Direct procedural calls to `notificationModel.create(...)` embedded directly inside `IdeaService`, `PublishingService`, `GoalService`, and `DashboardService` (or client-side polling endpoints).
+- **Why Rejected:** Hardcoding notification persistence inside business services tightly couples core CRUD logic to notification formatting and `dedupeKey` suppression rules, forcing service unit tests to set up notification assertions even when testing unrelated workflows.
+
+### 3.6 Where Patterns Are Implemented
 - **State Pattern:** `src/patterns/state/` (integrated into `src/services/ideaService.ts`, `src/services/scriptService.ts`, `src/services/publishingService.ts`, and `src/app/api/ideas/[id]/transition/route.ts`).
-- **Observer Pattern:** `src/patterns/observer/` (integrated into `src/services/ideaService.ts`, `src/services/publishingService.ts`, and `src/services/dashboardService.ts`).
+- **Observer Pattern:** `src/patterns/observer/` (integrated into `src/services/ideaService.ts`, `src/services/publishingService.ts`, `src/services/goalService.ts`, and `src/services/dashboardService.ts`).
+- **Factory Method Pattern:** `src/patterns/factory/` (integrated into `src/patterns/observer/InAppNotificationObserver.ts`).
+
+---
+
+## 4. Factory Method Pattern (Creational) — Event-Specific Notification Creation
+
+### 4.1 Problem Being Solved
+As the application grows across five modules, `InAppNotificationObserver` must construct different `Notification` payloads (`title`, `message`, `dedupeKey`, `contentIdeaId`, `publicationId`) for four distinct domain events: `STATUS_CHANGED`, `PUBLICATION_PUBLISHED`, `DEADLINE_APPROACHING`, and `GOAL_ACHIEVED`.
+
+Keeping `switch (event.type)` formatting and deduplication-key assembly directly inside `InAppNotificationObserver.update()` violates Single Responsibility by mixing **event subscription/persistence** with **notification payload construction**.
+
+### 4.2 Why the Factory Method Pattern Is Appropriate
+- **Decoupled Instantiation:** `NotificationCreator` defines the factory contract (`createNotificationPayload(event)`), while each concrete creator encapsulates the formatting and deduplication rules for one domain event type.
+- **Extensibility:** Adding a 5th module event (`GOAL_ACHIEVED`) requires adding one new concrete `NotificationCreator` subclass and registering it—without rewriting existing creators or observer persistence logic.
+
+### 4.3 Participating Classes & Interfaces
+
+| Participant | File | Responsibility |
+| :--- | :--- | :--- |
+| **`NotificationCreator` (Creator Base)** | `src/patterns/factory/NotificationCreator.ts` | Abstract class declaring `createPayload(event): CreateNotificationInput`. |
+| **`StatusChangedNotificationCreator`** | `src/patterns/factory/creators/StatusChangedNotificationCreator.ts` | Builds lifecycle transition notification payloads. |
+| **`PublicationPublishedNotificationCreator`** | `src/patterns/factory/creators/PublicationPublishedNotificationCreator.ts` | Builds published-video notification payloads. |
+| **`DeadlineApproachingNotificationCreator`** | `src/patterns/factory/creators/DeadlineApproachingNotificationCreator.ts` | Builds 48h deadline reminder payloads with daily `dedupeKey`. |
+| **`GoalAchievedNotificationCreator`** | `src/patterns/factory/creators/GoalAchievedNotificationCreator.ts` | Builds goal-milestone achievement payloads with `goal:<id>` `dedupeKey`. |
+| **`NotificationFactory` (Factory Selector)** | `src/patterns/factory/NotificationFactory.ts` | Maps `event.type` to the matching concrete `NotificationCreator` and invokes `createPayload(event)`. |
+
+### 4.4 UML Class Representation
+
+```mermaid
+classDiagram
+    class InAppNotificationObserver {
+        +update(event: DomainEvent) Promise~void~
+    }
+
+    class NotificationFactory {
+        +getCreator(eventType: DomainEventType) NotificationCreator
+        +buildPayload(event: DomainEvent) CreateNotificationInput
+    }
+
+    class NotificationCreator {
+        <<abstract>>
+        +createPayload(event: DomainEvent)* CreateNotificationInput
+    }
+
+    class StatusChangedNotificationCreator {
+        +createPayload(event: DomainEvent) CreateNotificationInput
+    }
+    class PublicationPublishedNotificationCreator {
+        +createPayload(event: DomainEvent) CreateNotificationInput
+    }
+    class DeadlineApproachingNotificationCreator {
+        +createPayload(event: DomainEvent) CreateNotificationInput
+    }
+    class GoalAchievedNotificationCreator {
+        +createPayload(event: DomainEvent) CreateNotificationInput
+    }
+
+    InAppNotificationObserver --> NotificationFactory : delegates creation
+    NotificationFactory --> NotificationCreator : selects
+    StatusChangedNotificationCreator --|> NotificationCreator
+    PublicationPublishedNotificationCreator --|> NotificationCreator
+    DeadlineApproachingNotificationCreator --|> NotificationCreator
+    GoalAchievedNotificationCreator --|> NotificationCreator
+```
+
+### 4.5 Alternative Rejected (Factory Method Pattern)
+- **Rejected Alternative:** An inline `switch (event.type)` block inside `InAppNotificationObserver.update()` (or a **Singleton** global notification manager).
+- **Why Rejected:** An inline `switch` forces the Observer class to own all message templates, `dedupeKey` conventions, and formatting edge cases for every future module, reducing unit testability. A Singleton was rejected because global mutable state complicates parallel/mocked unit testing, whereas stateless Factory Method creators are trivially testable in isolation.

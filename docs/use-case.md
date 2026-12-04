@@ -32,6 +32,7 @@ flowchart LR
         UC8(["UC-08: Mark Publication as Published & Log URL"])
         UC9(["UC-09: Record Manual Performance Metrics"])
         UC10(["UC-10: Analyze Platform & Top-Video Charts"])
+        UC11(["UC-11: Manage Publishing Goals & Pillar Balance"])
     end
 
     Owner --> UC1
@@ -44,6 +45,7 @@ flowchart LR
     Owner --> UC8
     Owner --> UC9
     Owner --> UC10
+    Owner --> UC11
 
     UC5 -.->|"&lt;&lt;include&gt;&gt;"| UC6
     UC5 -.->|"&lt;&lt;extend&gt;&gt; (IDEA → SCRIPTED)"| UC4
@@ -164,3 +166,15 @@ flowchart LR
   2. System aggregates metrics by platform and ranks top-performing videos.
   3. UI renders Recharts bar/comparison charts and top-video table with explicit "Manually Entered Metrics" indicator.
 - **Alternative Flow:** Date range with zero records → System displays clean empty analytics state.
+
+---
+
+### UC-11: Manage Publishing Goals & Track Pillar Balance
+- **Actor:** Wellvium Owner
+- **Mapped Requirements:** FR-26, FR-27, FR-28, FR-29
+- **Preconditions:** Owner is on `/goals`.
+- **Main Flow:**
+  1. Owner creates a publishing goal with `title`, `category` (`ALL` or one of 5 pillars), `platform` (`ALL` or one of 4 platforms), `targetCount`, and `[periodStart, periodEnd]`.
+  2. System counts matching `PUBLISHED` publications in `[periodStart, periodEnd]`, computes progress %, and renders each goal card alongside the 5-pillar balance breakdown.
+  3. When `currentCount >= targetCount`, system emits `GOAL_ACHIEVED` via Observer + Factory Method (once per goal via `dedupeKey`).
+- **Exception Flow:** `targetCount <= 0` or `periodStart > periodEnd` → System rejects with validation error.
