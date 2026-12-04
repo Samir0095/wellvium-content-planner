@@ -7,5 +7,6 @@
 - **MVC Structure Verified:**
   - Views: `src/app/**/page.tsx`, `src/components/**`
   - Controllers: `src/app/api/**/route.ts`, `src/controllers/**`
-  - Services & Patterns: `src/services/**`, `src/patterns/state/**`, `src/patterns/observer/**`
+  - Services & Patterns: `src/services/**`, `src/patterns/state/**`, `src/patterns/observer/**`, `src/patterns/factory/**`
   - Models & Validators: `src/models/**`, `prisma/schema.prisma`
+- **CI/CD Workflow:** `.github/workflows/ci.yml` (`Wellvium CI`)

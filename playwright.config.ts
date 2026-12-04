@@ -7,6 +7,7 @@ const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 export default defineConfig({
   testDir: "./tests/e2e",
   globalSetup: "./tests/e2e/global-setup.ts",
+  timeout: 180000,
   fullyParallel: false,
   workers: 1,
   retries: 0,

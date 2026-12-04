@@ -7,3 +7,5 @@ Start the local server (`npm.cmd run dev`) and capture the following screenshots
 3. `18-script-management.png` — `/scripts` showing linked narration, visual cues, live word count, and WPM duration estimate.
 4. `19-publishing-tracker.png` — `/publishing` showing per-platform publication records, status badges, and video URLs.
 5. `20-performance-analytics.png` — `/analytics` showing the "Manually Entered Metrics" badge, Recharts comparison charts, and Top-Performing Videos table.
+6. `21-publishing-goals.png` — `/goals` showing goal progress bars and the Wellvium Five-Pillar Content Balance table.
+7. In `evidence/03-implementation/git-github/`: capture GitHub branches, 1 rejected/revised PR, 1 accepted PR, and green GitHub Actions CI run (`Wellvium CI`).

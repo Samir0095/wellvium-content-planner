@@ -67,19 +67,20 @@ flowchart TB
     User(["Wellvium Owner (Browser)"])
 
     subgraph View["VIEW LAYER (Next.js Pages & React Components)"]
-        Pages["Pages: /dashboard, /ideas, /scripts, /publishing, /analytics"]
+        Pages["Pages: /dashboard, /ideas, /scripts, /publishing, /analytics, /goals"]
         UI["Components: Forms, Tables, Modals, Recharts"]
     end
 
     subgraph Controller["CONTROLLER LAYER (Route Handlers & Controllers)"]
         API["Next.js API Routes (/api/*)"]
-        Ctrl["Controllers: Idea, Script, Publishing, Analytics, Dashboard, Notification"]
+        Ctrl["Controllers: Idea, Script, Publishing, Analytics, Goal, Dashboard"]
     end
 
     subgraph Service["SERVICE & PATTERN LAYER"]
-        Svc["Services: Idea, Script, Publishing, Analytics, Dashboard"]
+        Svc["Services: Idea, Script, Publishing, Analytics, Goal, Dashboard"]
         State["State Pattern: IDEA -> SCRIPTED -> READY_FOR_PUBLISHING -> PUBLISHED"]
         Obs["Observer Pattern: ContentEventSubject -> InAppNotificationObserver"]
+        Fac["Factory Method: NotificationFactory -> Concrete Creators"]
     end
 
     subgraph Model["MODEL LAYER (Prisma Repositories & SQLite)"]

@@ -58,8 +58,8 @@
 
 | Metric | Target | Actual (Measured in Phase 4) |
 | :--- | :--- | :--- |
-| Automated Test Pass Rate (Vitest + Playwright) | 100% | **100%** (16/16 Vitest + 1/1 Playwright E2E) |
-| Statement / Branch Coverage on `src/patterns/` & `src/services/` | ≥ 85% | **90.54% Stmts** on `src/services/`, **100% Stmts / 95.83% Branch** on `src/patterns/state/` (`87.6%` overall across `controllers`, `models`, `patterns`, `services`) |
+| Automated Test Pass Rate (Vitest + Playwright) | 100% | **100%** (24/24 Vitest + 1/1 Playwright E2E) |
+| Statement / Branch Coverage on `src/patterns/` & `src/services/` | ≥ 85% | **89.39% Stmts** on `src/services/`, **100% Stmts / 100% Branch** on `src/patterns/factory/`, **100% Stmts / 95.83% Branch** on `src/patterns/state/` (`86.45%` overall across `controllers`, `models`, `patterns`, `services`) |
 | TypeScript (`tsc --noEmit`) & ESLint Errors | 0 errors | **0 errors, 0 warnings** |
 | Open `Critical` / `High` Defects | 0 open | **0 open** (`DEF-01` & `DEF-02` resolved) |
 

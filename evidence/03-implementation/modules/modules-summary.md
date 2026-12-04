@@ -8,5 +8,7 @@
    - Files: `src/models/publicationModel.ts`, `src/services/publishingService.ts`, `src/controllers/publishingController.ts`, `src/components/publishing/*`, `src/app/publishing/page.tsx`
 4. **Module 4 — Performance Tracker** (`/analytics`, `/api/analytics`)
    - Files: `src/models/performanceModel.ts`, `src/services/analyticsMetrics.ts`, `src/services/analyticsService.ts`, `src/controllers/analyticsController.ts`, `src/components/analytics/*`, `src/app/analytics/page.tsx`
-5. **Executive Dashboard & Notifications** (`/dashboard`, `/api/dashboard`, `/api/notifications/*`)
+5. **Module 5 — Publishing Goals & Pillar Balance** (`/goals`, `/api/goals/*`)
+   - Files: `src/models/goalModel.ts`, `src/services/goalService.ts`, `src/controllers/goalController.ts`, `src/components/goals/GoalFormModal.tsx`, `src/app/goals/page.tsx`
+6. **Executive Dashboard & Notifications** (`/dashboard`, `/api/dashboard`, `/api/notifications/*`)
    - Files: `src/models/notificationModel.ts`, `src/services/dashboardService.ts`, `src/services/notificationService.ts`, `src/controllers/dashboardController.ts`, `src/app/dashboard/page.tsx`

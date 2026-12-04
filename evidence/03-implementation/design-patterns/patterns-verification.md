@@ -16,5 +16,12 @@
 - **Observer Contract:** `src/patterns/observer/ContentObserver.ts`
 - **Concrete Observer:** `src/patterns/observer/InAppNotificationObserver.ts` (persists to SQLite via `src/models/notificationModel.ts`, uses `dedupeKey` to prevent duplicate deadline reminders)
 - **Bus Instance:** `src/patterns/observer/notificationBus.ts`
-- **Workflow Integration:** `src/services/ideaService.ts`, `src/services/publishingService.ts`, `src/services/dashboardService.ts`
+- **Workflow Integration:** `src/services/ideaService.ts`, `src/services/publishingService.ts`, `src/services/goalService.ts`, `src/services/dashboardService.ts`
 - **Verified By:** `tests/unit/observer-pattern.test.ts` and `tests/integration/api-and-db.test.ts` (100% statement & branch coverage on Subject, Concrete Observer, and Bus).
+
+## 3. Factory Method Pattern (Creational — `src/patterns/factory/`)
+- **Abstract Creator:** `src/patterns/factory/NotificationCreator.ts`
+- **Concrete Creators:** `src/patterns/factory/creators/NotificationCreators.ts` (`StatusChangedNotificationCreator`, `PublicationPublishedNotificationCreator`, `DeadlineApproachingNotificationCreator`, `GoalAchievedNotificationCreator`)
+- **Factory Selector:** `src/patterns/factory/NotificationFactory.ts`
+- **Workflow Integration:** `src/patterns/observer/InAppNotificationObserver.ts`
+- **Verified By:** `tests/unit/notification-factory.test.ts` (TDD) and `tests/integration/api-and-db.test.ts`.

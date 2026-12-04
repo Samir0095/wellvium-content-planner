@@ -74,6 +74,11 @@
 - Engagement Rate is computed automatically via `((Likes + Comments + Shares) / Views) × 100` (returning `0.00%` safely when Views = `0`).
 - Filter charts and the **Top-Performing Videos** table by platform and date range.
 
+### 3.6 Module 5 — Publishing Goals & Pillar Balance (`/goals`)
+- Click **New Goal** to define a publishing target across all pillars or a specific Wellvium category and platform within a date range.
+- Monitor real-time completion progress bars computed from `PUBLISHED` records, and inspect the **Wellvium Five-Pillar Content Balance** table.
+- Achieving a target automatically emits a deduplicated `GOAL_ACHIEVED` in-app notification via the Observer and Factory Method patterns.
+
 ---
 
 ## 4. Running Automated Tests & Quality Checks

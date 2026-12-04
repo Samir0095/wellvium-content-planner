@@ -1,0 +1,32 @@
+# Git Merge Conflict & Resolution Record
+
+## 1. Conflict Trigger
+- **Branches Involved:** `main` (after merging `feature/publishing-goals`) and `feature/github-actions-ci` (`ab38a0c`)
+- **Command Run:** `git merge --no-ff feature/github-actions-ci`
+- **Conflicted File:** `README.md` (Section 2: Technology Stack)
+
+## 2. Exact Conflict Output Observed
+```text
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging tests/integration/api-and-db.test.ts
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Conflict markers inside `README.md` lines 33–39:
+```markdown
+<<<<<<< HEAD
+- **Testing & Mocking:** Vitest (`vi.mock` dependency isolation + V8 coverage), React Testing Library, Playwright (E2E)
+- **Version Control:** Git & GitHub (`feature/*` branches + Pull Requests)
+=======
+- **Testing:** Vitest, React Testing Library, Playwright (E2E)
+- **CI/CD & Version Control:** GitHub Actions (`.github/workflows/ci.yml`), Git & GitHub (`feature/*` branches + Pull Requests)
+>>>>>>> feature/github-actions-ci
+```
+
+## 3. How the Conflict Was Resolved
+Both branches modified the same two bullet points in `README.md`:
+- `feature/publishing-goals` added `vi.mock` dependency isolation and V8 coverage details to the Testing line.
+- `feature/github-actions-ci` added GitHub Actions (`.github/workflows/ci.yml`) to the CI/CD & Version Control line.
+
+I manually edited `README.md` to preserve **both** additions (removing the `<<<<<<<`, `=======`, `>>>>>>>` markers), ran `git add README.md`, and completed the merge commit cleanly.

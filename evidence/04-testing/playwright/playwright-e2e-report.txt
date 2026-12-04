@@ -3,10 +3,10 @@
 
 Datasource "db": SQLite database "e2e.db" at "file:E:/3.2/My/Software Engineering/My Project/prisma/e2e.db"
 The SQLite database "e2e.db" at "file:E:/3.2/My/Software Engineering/My Project/prisma/e2e.db" was successfully reset.
-Your database is now in sync with your Prisma schema. Done in 1.87s
+Your database is now in sync with your Prisma schema. Done in 1.86s
 
 Running 1 test using 1 worker
 
-  ok 1 [chromium] › tests\e2e\wellvium-workflow.spec.ts:4:3 › Wellvium Content Planner — End-to-End Creator Workflow › TC-03 & TC-14: complete lifecycle from Idea creation to Manual Performance Analytics and Dashboard verification (26.8s)
+  ok 1 [chromium] › tests\e2e\wellvium-workflow.spec.ts:4:3 › Wellvium Content Planner — End-to-End Creator Workflow › TC-03 & TC-14: complete lifecycle from Idea creation to Manual Performance Analytics and Dashboard verification (45.7s)
 
-  1 passed (45.5s)
+  1 passed (1.4m)

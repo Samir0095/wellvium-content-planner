@@ -115,7 +115,7 @@ Wellvium Content Planner is a standalone local full-stack TypeScript application
 
 | ID | Category | Requirement Description |
 | :--- | :--- | :--- |
-| **NFR-01** | **Usability** | A single user shall be able to navigate across Dashboard, Content Ideas, Scripts, Publishing, and Analytics in 1 click via a consistent sidebar, with clear empty states, loading states, inline validation, and success/error feedback. |
+| **NFR-01** | **Usability** | A single user shall be able to navigate across Dashboard, Content Ideas, Scripts, Publishing, Analytics, and Goals in 1 click via a consistent sidebar, with clear empty states, loading states, inline validation, and success/error feedback. |
 | **NFR-02** | **Maintainability** | Code shall maintain deliberate MVC separation (`models/`, `services/`, `controllers/`, `patterns/`, `components/`, `app/`), strict TypeScript typing, modular functions, and clear documentation. |
 | **NFR-03** | **Reliability** | Invalid state transitions, zero-view division, missing foreign keys, and malformed inputs shall be caught gracefully and return informative errors without crashing the UI or corrupting SQLite data. |
 | **NFR-04** | **Performance** | Local CRUD, search/filter queries, and dashboard aggregations on typical single-user datasets (hundreds of ideas/publications) shall respond within `< 300 ms` locally. |
@@ -128,7 +128,7 @@ Wellvium Content Planner is a standalone local full-stack TypeScript application
 ## 5. External Interface Requirements
 
 ### 5.1 User Interface
-- Responsive SaaS-style layout: dark left sidebar (`Dashboard`, `Content Ideas`, `Scripts`, `Publishing`, `Analytics`) and light main workspace built with Tailwind CSS and DaisyUI.
+- Responsive SaaS-style layout: dark left sidebar (`Dashboard`, `Content Ideas`, `Scripts`, `Publishing`, `Analytics`, `Goals`) and light main workspace built with Tailwind CSS and DaisyUI.
 - Every visible button, filter, search input, and modal must perform a genuine functional action.
 
 ### 5.2 Hardware / Software / Communication Interfaces

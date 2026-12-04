@@ -89,6 +89,23 @@ Chronological record of milestones across all Waterfall SDLC phases.
   - Updated `docs/test-cases.md` with genuine executed results, `docs/sqa-plan.md` with defect log, measured quality metrics, and verified RTM, `docs/user-manual.md`, and `README.md` (with key Mermaid diagrams).
 - **Files Created/Affected:** `tests/**`, `docs/test-cases.md`, `docs/sqa-plan.md`, `docs/user-manual.md`, `docs/development-log.md`, `README.md`, `evidence/04-testing/**`, `evidence/05-quality-assurance/**`
 - **Tests Performed:** Vitest + coverage (`5/5` files, `16/16` tests), Playwright E2E (`1/1` workflow), `tsc --noEmit`, `eslint`, and `next build`.
-- **Git Commit Reference:** Pending final Testing/SQA/Docs commits.
+- **Git Commit Reference:** `e38798a` — `Complete SQA documentation, evidence reports, and README diagrams`
 - **Evidence Filenames:** `evidence/04-testing/unit-testing/vitest-coverage-report.txt`, `evidence/04-testing/playwright/playwright-e2e-report.txt`, `evidence/05-quality-assurance/coverage-summary.md`, `evidence/05-quality-assurance/code-review-checklist.md`
-- **Pending Issues:** User to capture UI/GitHub screenshots and push to GitHub remote when ready.
+- **Pending Issues:** None.
+
+---
+
+### Milestone 7 — CSE 3206 Rubric Alignment (Module 5, Factory Method, Mocks, Git Merge Conflict, CI & Reflection Essay)
+- **Date:** 2026-12-04
+- **Waterfall Phase:** 3–6 (Scope Expansion & Verification)
+- **Work Completed:**
+  - Updated SRS (`FR-26`–`FR-29`, `AC-08`), Use Cases (`UC-11`), System Design (`PublishingGoal` entity), Design Patterns (added Creational **Factory Method** + **Alternative Rejected** for all 3 patterns), Test Cases (`TC-25`–`TC-30`), and RTM.
+  - Implemented **Factory Method** (`src/patterns/factory/`) + **mocked service unit tests** (`tests/unit/services-mocked.test.ts`, `tests/unit/notification-factory.test.ts`) using **TDD** on branch `feature/factory-pattern-and-mocks`.
+  - Implemented **Module 5: Publishing Goals & Pillar Balance Tracker** (`/goals`, `/api/goals/*`, Prisma `PublishingGoal` migration `20261204123637_add_publishing_goals`) using **TDD** (`tests/unit/goal-service-tdd.test.ts`) on branch `feature/publishing-goals`.
+  - Added **GitHub Actions CI** (`.github/workflows/ci.yml`) and cross-platform test runners on branch `feature/github-actions-ci`, demonstrated and resolved a real merge conflict in `README.md` (`56aa8bb`).
+  - Authored Self-Directed Learning Log, New Tool Comparison (**Playwright** vs. Selenium, **GitHub Actions** vs. Jenkins), 521-word Reflection Essay, and AI Usage Declaration (`docs/reflection-essay.md`).
+- **Files Created/Affected:** `src/patterns/factory/**`, `src/models/goalModel.ts`, `src/services/goalService.ts`, `src/controllers/goalController.ts`, `src/app/goals/page.tsx`, `src/app/api/goals/**`, `src/components/goals/GoalFormModal.tsx`, `.github/workflows/ci.yml`, `tests/unit/notification-factory.test.ts`, `tests/unit/services-mocked.test.ts`, `tests/unit/goal-service-tdd.test.ts`, `docs/reflection-essay.md`, `docs/git-workflow-and-conflict.md`
+- **Tests Performed:** Vitest + coverage (`8/8` files, `24/24` tests, `86.45%` statements), Playwright E2E, `tsc --noEmit`, `eslint`, and `next build`.
+- **Git Commit References:** `34558e3`, `3984754` (`5ead663`), `720df25` (`1858895`), `ab38a0c` (`56aa8bb`), plus final documentation/evidence commit.
+- **Evidence Filenames:** `evidence/03-implementation/git-github/merge-conflict-resolution.txt`, `evidence/04-testing/unit-testing/vitest-coverage-report.txt`, `evidence/04-testing/playwright/playwright-e2e-report.txt`
+- **Pending Issues:** Push to GitHub remote to run `.github/workflows/ci.yml`, open PRs (1 rejected/revised, 1 accepted), and capture final screenshots.
