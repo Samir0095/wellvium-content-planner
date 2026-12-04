@@ -28,7 +28,8 @@ function jsonReq(url: string, method: string, body?: unknown): Request {
 
 describe("Integration Tests — Controllers, Services, Patterns & SQLite DB", () => {
   beforeAll(() => {
-    execSync("npx.cmd prisma db push --force-reset --skip-generate", {
+    const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";
+    execSync(`${npxBin} prisma db push --force-reset --skip-generate`, {
       env: { ...process.env, DATABASE_URL: process.env.DATABASE_URL },
       stdio: "pipe",
     });
