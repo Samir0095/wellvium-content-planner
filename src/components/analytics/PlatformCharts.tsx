@@ -15,45 +15,92 @@ import type { PlatformComparisonDTO } from "@/types/domain";
 export function PlatformCharts({ data }: { data: PlatformComparisonDTO[] }) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="text-sm font-semibold text-slate-900">
-          Total Views by Platform
-        </h3>
-        <p className="mb-4 text-xs text-slate-500">Based on manually entered metrics</p>
-        <div className="h-64 w-full">
+      <div className="studio-card p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-editorial text-lg font-semibold text-[#12211d]">
+              Total Views by Platform
+            </h3>
+            <p className="text-xs text-[#6e7773]">Based on manually entered metrics</p>
+          </div>
+          <span className="rounded-lg bg-[#eef7f4] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0f5c4d]">
+            Reach
+          </span>
+        </div>
+
+        <div className="mt-4 h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="platform" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="totalViews" name="Views" fill="#0f766e" radius={[4, 4, 0, 0]} />
+              <CartesianGrid strokeDasharray="4 4" stroke="#e5dfd2" vertical={false} />
+              <XAxis
+                dataKey="platform"
+                tick={{ fontSize: 11, fill: "#4f5d58" }}
+                axisLine={{ stroke: "#dcd5c6" }}
+              />
+              <YAxis
+                tick={{ fontSize: 11, fill: "#4f5d58" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "#fcfbf8",
+                  borderColor: "#dcd5c6",
+                  borderRadius: "12px",
+                  fontSize: "12px",
+                }}
+              />
+              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Bar dataKey="totalViews" name="Views" fill="#0f5c4d" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="text-sm font-semibold text-slate-900">
-          Average Engagement Rate (%) by Platform
-        </h3>
-        <p className="mb-4 text-xs text-slate-500">
-          ((Likes + Comments + Shares) / Views) × 100
-        </p>
-        <div className="h-64 w-full">
+      <div className="studio-card p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-editorial text-lg font-semibold text-[#12211d]">
+              Average Engagement Rate (%)
+            </h3>
+            <p className="text-xs text-[#6e7773]">
+              ((Likes + Comments + Shares) / Views) × 100
+            </p>
+          </div>
+          <span className="rounded-lg bg-[#fdf2ee] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#c25e3a]">
+            Resonance
+          </span>
+        </div>
+
+        <div className="mt-4 h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="platform" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} unit="%" />
-              <Tooltip />
-              <Legend />
+              <CartesianGrid strokeDasharray="4 4" stroke="#e5dfd2" vertical={false} />
+              <XAxis
+                dataKey="platform"
+                tick={{ fontSize: 11, fill: "#4f5d58" }}
+                axisLine={{ stroke: "#dcd5c6" }}
+              />
+              <YAxis
+                tick={{ fontSize: 11, fill: "#4f5d58" }}
+                unit="%"
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "#fcfbf8",
+                  borderColor: "#dcd5c6",
+                  borderRadius: "12px",
+                  fontSize: "12px",
+                }}
+              />
+              <Legend wrapperStyle={{ fontSize: "12px" }} />
               <Bar
                 dataKey="avgEngagementRate"
                 name="Avg Engagement %"
-                fill="#2563eb"
-                radius={[4, 4, 0, 0]}
+                fill="#c25e3a"
+                radius={[6, 6, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>

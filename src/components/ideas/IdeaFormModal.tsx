@@ -68,30 +68,39 @@ export function IdeaFormModal({
   };
 
   return (
-    <div className="modal modal-open" role="dialog" aria-modal="true" aria-labelledby="idea-modal-title">
-      <div className="modal-box max-w-lg bg-white">
-        <h2 id="idea-modal-title" className="text-lg font-semibold text-slate-900">
-          {editingIdea ? "Edit Content Idea" : "New Content Idea"}
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Organize a short-form Wellvium video concept under one of the five core pillars.
-        </p>
+    <div
+      className="studio-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="idea-modal-title"
+    >
+      <div className="studio-modal-box max-w-lg">
+        <div className="border-b border-[#ece7dc] pb-3">
+          <h2 id="idea-modal-title" className="font-editorial text-xl font-semibold text-[#12211d]">
+            {editingIdea ? "Edit Content Idea" : "New Content Idea"}
+          </h2>
+          <p className="mt-1 text-xs text-[#6e7773]">
+            Organize a short-form Wellvium video concept under one of the five core pillars.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {validationError && (
-            <div className="alert alert-error py-2 text-sm text-white">
-              <span>{validationError}</span>
+            <div className="rounded-xl border border-[#e8bfb0] bg-[#fdf2ee] px-3 py-2 text-sm font-medium text-[#9a3412]">
+              {validationError}
             </div>
           )}
 
           <div className="form-control">
             <label htmlFor="idea-title" className="label py-1">
-              <span className="label-text font-medium text-slate-700">Title *</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                Title *
+              </span>
             </label>
             <input
               id="idea-title"
               type="text"
-              className="input input-bordered w-full bg-white"
+              className="studio-input"
               placeholder="e.g., Why Afternoon Caffeine Disrupts Deep Sleep"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -102,11 +111,13 @@ export function IdeaFormModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="form-control">
               <label htmlFor="idea-category" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Category *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Category *
+                </span>
               </label>
               <select
                 id="idea-category"
-                className="select select-bordered w-full bg-white"
+                className="studio-select"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ContentCategory)}
               >
@@ -120,11 +131,13 @@ export function IdeaFormModal({
 
             <div className="form-control">
               <label htmlFor="idea-priority" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Priority *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Priority *
+                </span>
               </label>
               <select
                 id="idea-priority"
-                className="select select-bordered w-full bg-white"
+                className="studio-select"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as Priority)}
               >
@@ -139,30 +152,30 @@ export function IdeaFormModal({
 
           <div className="form-control">
             <label htmlFor="idea-description" className="label py-1">
-              <span className="label-text font-medium text-slate-700">
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
                 Description / Notes
               </span>
             </label>
             <textarea
               id="idea-description"
               rows={3}
-              className="textarea textarea-bordered w-full bg-white"
+              className="studio-textarea"
               placeholder="Key scientific hook, target takeaway, or production notes..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
           </div>
 
-          <div className="modal-action">
+          <div className="modal-action pt-2">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-ghost rounded-xl"
               onClick={onClose}
               disabled={submitting}
             >
               Cancel
             </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <button type="submit" className="btn btn-primary rounded-xl" disabled={submitting}>
               {submitting ? "Saving..." : editingIdea ? "Save Changes" : "Create Idea"}
             </button>
           </div>

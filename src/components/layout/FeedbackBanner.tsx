@@ -17,18 +17,20 @@ export function FeedbackBanner({
   return (
     <div
       role="alert"
-      className={`alert ${
+      className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-sm ${
         isSuccess
-          ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-          : "border-red-200 bg-red-50 text-red-900"
-      } shadow-sm`}
+          ? "border-emerald-200 bg-emerald-50/90 text-emerald-950"
+          : "border-[#e8bfb0] bg-[#fdf2ee] text-[#7c2d12]"
+      }`}
     >
-      {isSuccess ? (
-        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-      ) : (
-        <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
-      )}
-      <span className="text-sm font-medium">{message}</span>
+      <div className="flex items-center gap-2.5">
+        {isSuccess ? (
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
+        ) : (
+          <AlertCircle className="h-5 w-5 shrink-0 text-[#c25e3a]" />
+        )}
+        <span className="text-sm font-medium">{message}</span>
+      </div>
       {onDismiss && (
         <button
           type="button"

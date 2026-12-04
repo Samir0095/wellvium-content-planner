@@ -68,29 +68,38 @@ export function ScheduleModal({
   };
 
   return (
-    <div className="modal modal-open" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
-      <div className="modal-box max-w-lg bg-white">
-        <h2 id="schedule-modal-title" className="text-lg font-semibold text-slate-900">
-          Schedule Video Publication
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Each selected platform creates a separate database publication record.
-        </p>
+    <div
+      className="studio-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="schedule-modal-title"
+    >
+      <div className="studio-modal-box max-w-lg">
+        <div className="border-b border-[#ece7dc] pb-3">
+          <h2 id="schedule-modal-title" className="font-editorial text-xl font-semibold text-[#12211d]">
+            Schedule Video Publication
+          </h2>
+          <p className="mt-1 text-xs text-[#6e7773]">
+            Each selected platform creates a separate database publication record.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {validationError && (
-            <div className="alert alert-error py-2 text-sm text-white">
-              <span>{validationError}</span>
+            <div className="rounded-xl border border-[#e8bfb0] bg-[#fdf2ee] px-3 py-2 text-sm font-medium text-[#9a3412]">
+              {validationError}
             </div>
           )}
 
           <div className="form-control">
             <label htmlFor="pub-idea" className="label py-1">
-              <span className="label-text font-medium text-slate-700">Content Idea *</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                Content Idea *
+              </span>
             </label>
             <select
               id="pub-idea"
-              className="select select-bordered w-full bg-white"
+              className="studio-select"
               value={contentIdeaId}
               onChange={(e) => setContentIdeaId(Number(e.target.value))}
             >
@@ -103,7 +112,7 @@ export function ScheduleModal({
           </div>
 
           <div className="form-control">
-            <span className="label py-1 text-sm font-medium text-slate-700">
+            <span className="label py-1 text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
               Target Platforms *
             </span>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -114,10 +123,10 @@ export function ScheduleModal({
                   <label
                     key={platform}
                     htmlFor={checkboxId}
-                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm ${
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
                       checked
-                        ? "border-teal-600 bg-teal-50 text-teal-900"
-                        : "border-slate-200 bg-white text-slate-700"
+                        ? "border-[#0f5c4d] bg-[#eef7f4] text-[#0f5c4d]"
+                        : "border-[#dcd5c6] bg-white text-[#4f5d58]"
                     }`}
                   >
                     <input
@@ -136,23 +145,23 @@ export function ScheduleModal({
 
           <div className="form-control">
             <label htmlFor="pub-scheduled-at" className="label py-1">
-              <span className="label-text font-medium text-slate-700">
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
                 Scheduled Date &amp; Time *
               </span>
             </label>
             <input
               id="pub-scheduled-at"
               type="datetime-local"
-              className="input input-bordered w-full bg-white"
+              className="studio-input font-mono text-sm"
               value={scheduledAt}
               onChange={(e) => setScheduledAt(e.target.value)}
             />
           </div>
 
-          <div className="modal-action">
+          <div className="modal-action pt-2">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-ghost rounded-xl"
               onClick={onClose}
               disabled={submitting}
             >
@@ -160,7 +169,7 @@ export function ScheduleModal({
             </button>
             <button
               type="submit"
-              className="btn btn-primary"
+              className="btn btn-primary rounded-xl"
               disabled={submitting || ideas.length === 0}
             >
               {submitting ? "Scheduling..." : "Save Schedule"}

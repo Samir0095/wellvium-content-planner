@@ -7,5 +7,46 @@
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  background-color: #f6f4ee;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(15, 92, 77, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(194, 94, 58, 0.05) 0%, transparent 36%),
+    radial-gradient(circle at 72% 88%, rgba(15, 92, 77, 0.04) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: #12211d;
+  @apply antialiased;
+}
+
+@layer components {
+  .studio-card {
+    @apply rounded-2xl border border-[#e5dfd2] bg-[#fcfbf8] shadow-[0_1px_2px_rgba(14,31,27,0.04),0_12px_32px_-16px_rgba(14,31,27,0.12)] transition-all duration-200;
+  }
+
+  .studio-card-hover {
+    @apply studio-card hover:-translate-y-0.5 hover:border-[#c9c0ae] hover:shadow-[0_4px_12px_rgba(14,31,27,0.06),0_18px_36px_-14px_rgba(14,31,27,0.16)];
+  }
+
+  .studio-panel {
+    @apply rounded-2xl border border-[#e5dfd2] bg-white/90 backdrop-blur-sm shadow-[0_1px_2px_rgba(14,31,27,0.04),0_10px_28px_-14px_rgba(14,31,27,0.1)];
+  }
+
+  .studio-input {
+    @apply input input-bordered w-full rounded-xl border-[#dcd5c6] bg-white text-[#12211d] placeholder:text-[#8b8578] focus:border-[#0f5c4d] focus:outline-none focus:ring-2 focus:ring-[#0f5c4d]/15;
+  }
+
+  .studio-select {
+    @apply select select-bordered w-full rounded-xl border-[#dcd5c6] bg-white text-[#12211d] focus:border-[#0f5c4d] focus:outline-none focus:ring-2 focus:ring-[#0f5c4d]/15;
+  }
+
+  .studio-textarea {
+    @apply textarea textarea-bordered w-full rounded-xl border-[#dcd5c6] bg-white text-[#12211d] placeholder:text-[#8b8578] focus:border-[#0f5c4d] focus:outline-none focus:ring-2 focus:ring-[#0f5c4d]/15;
+  }
+
+  .studio-modal-backdrop {
+    @apply modal modal-open bg-[#0a1714]/45 backdrop-blur-sm;
+  }
+
+  .studio-modal-box {
+    @apply modal-box rounded-2xl border border-[#e5dfd2] bg-[#fcfbf8] p-6 shadow-2xl;
+  }
 }

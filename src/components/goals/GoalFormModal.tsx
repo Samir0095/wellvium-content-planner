@@ -77,30 +77,39 @@ export function GoalFormModal({
   };
 
   return (
-    <div className="modal modal-open" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
-      <div className="modal-box max-w-lg bg-white">
-        <h2 id="goal-modal-title" className="text-lg font-semibold text-slate-900">
-          {editingGoal ? "Edit Publishing Goal" : "New Publishing Goal"}
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Track weekly or campaign publication targets across Wellvium pillars and platforms.
-        </p>
+    <div
+      className="studio-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="goal-modal-title"
+    >
+      <div className="studio-modal-box max-w-lg">
+        <div className="border-b border-[#ece7dc] pb-3">
+          <h2 id="goal-modal-title" className="font-editorial text-xl font-semibold text-[#12211d]">
+            {editingGoal ? "Edit Publishing Goal" : "New Publishing Goal"}
+          </h2>
+          <p className="mt-1 text-xs text-[#6e7773]">
+            Track weekly or campaign publication targets across Wellvium pillars and platforms.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {validationError && (
-            <div className="alert alert-error py-2 text-sm text-white">
-              <span>{validationError}</span>
+            <div className="rounded-xl border border-[#e8bfb0] bg-[#fdf2ee] px-3 py-2 text-sm font-medium text-[#9a3412]">
+              {validationError}
             </div>
           )}
 
           <div className="form-control">
             <label htmlFor="goal-title" className="label py-1">
-              <span className="label-text font-medium text-slate-700">Goal Title *</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                Goal Title *
+              </span>
             </label>
             <input
               id="goal-title"
               type="text"
-              className="input input-bordered w-full bg-white"
+              className="studio-input"
               placeholder="e.g., Weekly Sleep & Recovery Shorts"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -110,11 +119,13 @@ export function GoalFormModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="form-control">
               <label htmlFor="goal-category" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Pillar Filter</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Pillar Filter
+                </span>
               </label>
               <select
                 id="goal-category"
-                className="select select-bordered w-full bg-white"
+                className="studio-select"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ContentCategory | "ALL")}
               >
@@ -129,11 +140,13 @@ export function GoalFormModal({
 
             <div className="form-control">
               <label htmlFor="goal-platform" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Platform Filter</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Platform Filter
+                </span>
               </label>
               <select
                 id="goal-platform"
-                className="select select-bordered w-full bg-white"
+                className="studio-select"
                 value={platform}
                 onChange={(e) => setPlatform(e.target.value as Platform | "ALL")}
               >
@@ -150,13 +163,15 @@ export function GoalFormModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="form-control">
               <label htmlFor="goal-target" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Target Videos *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Target Videos *
+                </span>
               </label>
               <input
                 id="goal-target"
                 type="number"
                 min={1}
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono"
                 value={targetCount}
                 onChange={(e) => setTargetCount(Number(e.target.value))}
               />
@@ -164,12 +179,14 @@ export function GoalFormModal({
 
             <div className="form-control">
               <label htmlFor="goal-start" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Period Start *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Period Start *
+                </span>
               </label>
               <input
                 id="goal-start"
                 type="date"
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono text-sm"
                 value={periodStart}
                 onChange={(e) => setPeriodStart(e.target.value)}
               />
@@ -177,12 +194,14 @@ export function GoalFormModal({
 
             <div className="form-control">
               <label htmlFor="goal-end" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Period End *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Period End *
+                </span>
               </label>
               <input
                 id="goal-end"
                 type="date"
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono text-sm"
                 value={periodEnd}
                 onChange={(e) => setPeriodEnd(e.target.value)}
               />
@@ -191,28 +210,30 @@ export function GoalFormModal({
 
           <div className="form-control">
             <label htmlFor="goal-notes" className="label py-1">
-              <span className="label-text font-medium text-slate-700">Notes</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                Notes
+              </span>
             </label>
             <textarea
               id="goal-notes"
               rows={2}
-              className="textarea textarea-bordered w-full bg-white"
+              className="studio-textarea"
               placeholder="Optional cadence or focus note..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />
           </div>
 
-          <div className="modal-action">
+          <div className="modal-action pt-2">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-ghost rounded-xl"
               onClick={onClose}
               disabled={submitting}
             >
               Cancel
             </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <button type="submit" className="btn btn-primary rounded-xl" disabled={submitting}>
               {submitting ? "Saving..." : editingGoal ? "Save Changes" : "Create Goal"}
             </button>
           </div>

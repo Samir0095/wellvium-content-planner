@@ -5,6 +5,7 @@ import { Info, Plus } from "lucide-react";
 import { MetricsModal } from "@/components/analytics/MetricsModal";
 import { PlatformCharts } from "@/components/analytics/PlatformCharts";
 import { FeedbackBanner } from "@/components/layout/FeedbackBanner";
+import { PlatformPill } from "@/components/layout/StatusBadge";
 import { PLATFORMS } from "@/lib/constants";
 import type {
   PerformanceMetricDTO,
@@ -102,23 +103,28 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-slate-900">Performance Analytics</h1>
-            <span className="badge badge-outline border-amber-400 bg-amber-50 text-xs font-medium text-amber-800">
-              <Info className="mr-1 h-3 w-3" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0f5c4d]">
+            Module 04 · Performance Ledger
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#12211d]">
+              Performance Analytics
+            </h1>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
+              <Info className="h-3.5 w-3.5 text-amber-700" />
               Manually Entered Metrics
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#5f6b67]">
             Track manual video metrics, compare platforms, and identify top-performing content.
           </p>
         </div>
 
         <button
           type="button"
-          className="btn btn-primary btn-sm sm:btn-md"
+          className="btn btn-primary rounded-xl shadow-sm"
           onClick={() => setModalOpen(true)}
           disabled={publishedItems.length === 0}
           title={
@@ -144,15 +150,17 @@ export default function AnalyticsPage() {
       />
 
       {/* Platform & Date Range Filters */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="studio-card p-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
           <div className="form-control">
             <label htmlFor="filter-platform" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-600">Platform</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#55615d]">
+                Platform
+              </span>
             </label>
             <select
               id="filter-platform"
-              className="select select-bordered select-sm bg-white"
+              className="studio-select select-sm"
               value={platformFilter}
               onChange={(e) => setPlatformFilter(e.target.value)}
             >
@@ -167,12 +175,14 @@ export default function AnalyticsPage() {
 
           <div className="form-control">
             <label htmlFor="filter-from" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-600">From Date</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#55615d]">
+                From Date
+              </span>
             </label>
             <input
               id="filter-from"
               type="date"
-              className="input input-bordered input-sm bg-white"
+              className="studio-input input-sm font-mono"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
             />
@@ -180,12 +190,14 @@ export default function AnalyticsPage() {
 
           <div className="form-control">
             <label htmlFor="filter-to" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-600">To Date</span>
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#55615d]">
+                To Date
+              </span>
             </label>
             <input
               id="filter-to"
               type="date"
-              className="input input-bordered input-sm bg-white"
+              className="studio-input input-sm font-mono"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
             />
@@ -194,7 +206,7 @@ export default function AnalyticsPage() {
           <div className="flex items-end">
             <button
               type="button"
-              className="btn btn-ghost btn-sm w-full"
+              className="btn btn-ghost btn-sm w-full rounded-xl border border-[#dcd5c6]"
               onClick={() => {
                 setPlatformFilter("ALL");
                 setFromDate("");
@@ -208,29 +220,35 @@ export default function AnalyticsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-white py-12 text-sm text-slate-500">
-          <span className="loading loading-spinner loading-sm mr-2" />
+        <div className="studio-card flex items-center justify-center py-14 text-sm text-[#5f6b67]">
+          <span className="loading loading-spinner loading-sm mr-2 text-[#0f5c4d]" />
           Loading analytics...
         </div>
       ) : report ? (
         <>
           {/* Summary Stats */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Total Views (Manual)</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
+            <div className="studio-card p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#66726d]">
+                Total Views (Manual)
+              </p>
+              <p className="mt-2 font-editorial text-3xl font-bold tabular-nums text-[#12211d]">
                 {report.summary.totalViews.toLocaleString()}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Avg Engagement Rate</p>
-              <p className="mt-1 text-2xl font-bold text-teal-700">
+            <div className="studio-card p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#66726d]">
+                Avg Engagement Rate
+              </p>
+              <p className="mt-2 font-editorial text-3xl font-bold tabular-nums text-[#0f5c4d]">
                 {report.summary.averageEngagementRate.toFixed(2)}%
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Total Interactions</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
+            <div className="studio-card p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#66726d]">
+                Total Interactions
+              </p>
+              <p className="mt-2 font-editorial text-3xl font-bold tabular-nums text-[#c25e3a]">
                 {(
                   report.summary.totalLikes +
                   report.summary.totalComments +
@@ -238,9 +256,11 @@ export default function AnalyticsPage() {
                 ).toLocaleString()}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Metric Entries Logged</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
+            <div className="studio-card p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#66726d]">
+                Metric Entries Logged
+              </p>
+              <p className="mt-2 font-editorial text-3xl font-bold tabular-nums text-[#12211d]">
                 {report.summary.totalEntries}
               </p>
             </div>
@@ -248,22 +268,27 @@ export default function AnalyticsPage() {
 
           <PlatformCharts data={report.platformComparison} />
 
-          {/* Top Performing Videos */}
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-100 px-5 py-4">
-              <h2 className="text-base font-semibold text-slate-900">
-                Top-Performing Videos (Manually Entered Metrics)
-              </h2>
+          {/* Top Performing Videos Leaderboard */}
+          <div className="studio-card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#ece7dc] px-6 py-4">
+              <div>
+                <h2 className="font-editorial text-lg font-semibold text-[#12211d]">
+                  Top-Performing Videos (Manually Entered Metrics)
+                </h2>
+                <p className="text-xs text-[#6e7773]">
+                  Ranked by total views and engagement rate
+                </p>
+              </div>
             </div>
 
             {report.topVideos.length === 0 ? (
-              <div className="p-8 text-center text-sm text-slate-500">
+              <div className="p-10 text-center text-sm text-[#767f7b]">
                 No manual performance metrics recorded for the selected filters.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="table w-full">
-                  <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+                  <thead className="bg-[#f4f1ea] text-[11px] uppercase tracking-wider text-[#55615d]">
                     <tr>
                       <th>Rank</th>
                       <th>Video</th>
@@ -278,20 +303,38 @@ export default function AnalyticsPage() {
                   </thead>
                   <tbody>
                     {report.topVideos.map((entry, idx) => (
-                      <tr key={entry.id} className="hover:bg-slate-50/70">
-                        <td className="font-semibold text-slate-700">#{idx + 1}</td>
-                        <td className="font-medium text-slate-900">
+                      <tr key={entry.id} className="border-b border-[#ece7dc] hover:bg-[#f9f7f2]">
+                        <td>
+                          <span
+                            className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                              idx === 0
+                                ? "bg-[#0e1f1b] text-white"
+                                : idx === 1
+                                  ? "bg-[#e5dfd2] text-[#12211d]"
+                                  : "bg-[#f4f1ea] text-[#55615d]"
+                            }`}
+                          >
+                            #{idx + 1}
+                          </span>
+                        </td>
+                        <td className="font-semibold text-[#12211d]">
                           {entry.videoTitle ?? `Publication #${entry.publicationId}`}
                         </td>
-                        <td className="text-xs text-slate-600">{entry.platform}</td>
-                        <td className="text-right">{entry.views.toLocaleString()}</td>
-                        <td className="text-right">{entry.likes.toLocaleString()}</td>
-                        <td className="text-right">{entry.comments.toLocaleString()}</td>
-                        <td className="text-right">{entry.shares.toLocaleString()}</td>
-                        <td className="text-right font-semibold text-teal-700">
+                        <td>
+                          {entry.platform ? (
+                            <PlatformPill platform={entry.platform} />
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                        <td className="text-right font-mono">{entry.views.toLocaleString()}</td>
+                        <td className="text-right font-mono">{entry.likes.toLocaleString()}</td>
+                        <td className="text-right font-mono">{entry.comments.toLocaleString()}</td>
+                        <td className="text-right font-mono">{entry.shares.toLocaleString()}</td>
+                        <td className="text-right font-mono font-bold text-[#0f5c4d]">
                           {entry.engagementRate.toFixed(2)}%
                         </td>
-                        <td className="text-xs text-slate-500">
+                        <td className="font-mono text-xs text-[#767f7b]">
                           {new Date(entry.recordedAt).toLocaleDateString()}
                         </td>
                       </tr>

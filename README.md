@@ -264,5 +264,5 @@ npm.cmd run build
 
 ## 6. Documentation & Evidence
 
-- [`docs/`](./docs/) — [Project Proposal](./docs/project-proposal.md), [SRS](./docs/srs.md), [Process Model](./docs/process-model.md), [Use Cases](./docs/use-case.md), [System Design](./docs/system-design.md), [Design Patterns](./docs/design-patterns.md), [Test Plan](./docs/test-plan.md), [Test Cases](./docs/test-cases.md), [SQA Plan](./docs/sqa-plan.md), [User Manual](./docs/user-manual.md), [Development Log](./docs/development-log.md), [Learning Log & Reflection Essay](./docs/reflection-essay.md), [Git Workflow & Merge Conflict](./docs/git-workflow-and-conflict.md)
+- [`docs/`](./docs/) — [Project Report](./docs/project-report.md), [Project Proposal](./docs/project-proposal.md), [SRS](./docs/srs.md), [Process Model](./docs/process-model.md), [Use Cases](./docs/use-case.md), [System Design](./docs/system-design.md), [Design Patterns](./docs/design-patterns.md), [Test Plan](./docs/test-plan.md), [Test Cases](./docs/test-cases.md), [SQA Plan](./docs/sqa-plan.md), [User Manual](./docs/user-manual.md), [Development Log](./docs/development-log.md), [Learning Log & Reflection Essay](./docs/reflection-essay.md), [Git Workflow & Merge Conflict](./docs/git-workflow-and-conflict.md)
 - [`evidence/`](./evidence/) — Organized SDLC artifacts, generated test/coverage outputs, and milestone screenshots

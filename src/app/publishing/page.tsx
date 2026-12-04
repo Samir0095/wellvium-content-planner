@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { CalendarPlus, CheckCircle2, ExternalLink, Pencil } from "lucide-react";
 import { FeedbackBanner } from "@/components/layout/FeedbackBanner";
-import { PublicationStatusBadge } from "@/components/layout/StatusBadge";
+import { PlatformPill, PublicationStatusBadge } from "@/components/layout/StatusBadge";
 import { MarkPublishedModal } from "@/components/publishing/MarkPublishedModal";
 import { ScheduleModal } from "@/components/publishing/ScheduleModal";
 import type { Platform } from "@/lib/constants";
@@ -111,16 +111,21 @@ export default function PublishingPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Publishing Tracker</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0f5c4d]">
+            Module 03 · Release Queue
+          </p>
+          <h1 className="mt-1 font-editorial text-3xl font-semibold tracking-tight text-[#12211d]">
+            Publishing Tracker
+          </h1>
+          <p className="mt-1 text-sm text-[#5f6b67]">
             Schedule short-form releases per platform and record live video URLs manually.
           </p>
         </div>
         <button
           type="button"
-          className="btn btn-primary btn-sm sm:btn-md"
+          className="btn btn-primary rounded-xl shadow-sm"
           disabled={loading || ideas.length === 0}
           onClick={() => setScheduleOpen(true)}
         >
@@ -140,14 +145,16 @@ export default function PublishingPage() {
         onDismiss={() => setErrorMsg(null)}
       />
 
-      {/* Filter Tabs */}
-      <div className="tabs tabs-boxed w-fit bg-white p-1 shadow-sm border border-slate-200">
+      {/* Segmented Filter Pills */}
+      <div className="inline-flex rounded-xl border border-[#dcd5c6] bg-white p-1 shadow-sm">
         {(["ALL", "SCHEDULED", "PUBLISHED"] as const).map((tab) => (
           <button
             key={tab}
             type="button"
-            className={`tab text-xs sm:text-sm ${
-              statusTab === tab ? "tab-active bg-teal-600 text-white" : "text-slate-600"
+            className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
+              statusTab === tab
+                ? "bg-[#0e1f1b] text-white shadow-sm"
+                : "text-[#5f6b67] hover:text-[#12211d]"
             }`}
             onClick={() => setStatusTab(tab)}
           >
@@ -157,25 +164,25 @@ export default function PublishingPage() {
       </div>
 
       {/* Publications Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="studio-card overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-12 text-sm text-slate-500">
-            <span className="loading loading-spinner loading-sm mr-2" />
+          <div className="flex items-center justify-center py-14 text-sm text-[#5f6b67]">
+            <span className="loading loading-spinner loading-sm mr-2 text-[#0f5c4d]" />
             Loading publishing schedule...
           </div>
         ) : publications.length === 0 ? (
-          <div className="p-10 text-center">
-            <p className="text-sm font-medium text-slate-700">
+          <div className="p-12 text-center">
+            <p className="font-editorial text-lg font-medium text-[#12211d]">
               No publication records match this view.
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#6e7773]">
               Schedule a video across YouTube Shorts, Facebook Reels, Instagram Reels, or TikTok.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="table w-full">
-              <thead className="bg-slate-50 text-xs uppercase text-slate-600">
+              <thead className="bg-[#f4f1ea] text-[11px] uppercase tracking-wider text-[#55615d]">
                 <tr>
                   <th>Video / Idea</th>
                   <th>Platform</th>
@@ -188,20 +195,22 @@ export default function PublishingPage() {
               </thead>
               <tbody>
                 {publications.map((pub) => (
-                  <tr key={pub.id} className="hover:bg-slate-50/70">
+                  <tr key={pub.id} className="border-b border-[#ece7dc] hover:bg-[#f9f7f2]">
                     <td>
-                      <div className="font-semibold text-slate-900">
+                      <div className="font-semibold text-[#12211d]">
                         {pub.ideaTitle ?? `Idea #${pub.contentIdeaId}`}
                       </div>
-                      <div className="text-xs text-slate-500">
+                      <div className="mt-0.5 font-mono text-[11px] text-[#767f7b]">
                         Lifecycle: {pub.ideaStatus ?? "—"}
                       </div>
                     </td>
-                    <td className="text-sm font-medium text-slate-700">{pub.platform}</td>
-                    <td className="text-xs text-slate-600">
+                    <td>
+                      <PlatformPill platform={pub.platform} />
+                    </td>
+                    <td className="font-mono text-xs text-[#4f5d58]">
                       {new Date(pub.scheduledAt).toLocaleString()}
                     </td>
-                    <td className="text-xs text-slate-600">
+                    <td className="font-mono text-xs text-[#4f5d58]">
                       {pub.publishedAt ? new Date(pub.publishedAt).toLocaleString() : "—"}
                     </td>
                     <td>
@@ -213,13 +222,13 @@ export default function PublishingPage() {
                           href={pub.publishedUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-teal-700 hover:underline"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#eef7f4] px-2.5 py-1 font-semibold text-[#0f5c4d] hover:underline"
                         >
                           Open Link
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       ) : (
-                        <span className="text-slate-400">Pending</span>
+                        <span className="text-[#9a9384]">Pending</span>
                       )}
                     </td>
                     <td>
@@ -228,7 +237,7 @@ export default function PublishingPage() {
                           <>
                             <button
                               type="button"
-                              className="btn btn-ghost btn-xs"
+                              className="btn btn-ghost btn-xs rounded-lg"
                               onClick={() => {
                                 setModalMode("edit");
                                 setActivePub(pub);
@@ -239,7 +248,7 @@ export default function PublishingPage() {
                             </button>
                             <button
                               type="button"
-                              className="btn btn-outline btn-xs border-emerald-600 text-emerald-700 hover:bg-emerald-600 hover:text-white"
+                              className="btn btn-outline btn-xs rounded-lg border-emerald-700 text-emerald-800 hover:bg-emerald-700 hover:text-white"
                               onClick={() => {
                                 setModalMode("publish");
                                 setActivePub(pub);

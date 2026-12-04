@@ -85,8 +85,13 @@ export default function ScriptsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Script Management</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0f5c4d]">
+          Module 02 · Teleprompter &amp; Visual Cues
+        </p>
+        <h1 className="mt-1 font-editorial text-3xl font-semibold tracking-tight text-[#12211d]">
+          Script Management
+        </h1>
+        <p className="mt-1 text-sm text-[#5f6b67]">
           Write narration, plan scene-by-scene visuals, and estimate duration from your speaking pace.
         </p>
       </div>
@@ -103,8 +108,8 @@ export default function ScriptsPage() {
       />
 
       {loading ? (
-        <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-white py-12 text-sm text-slate-500">
-          <span className="loading loading-spinner loading-sm mr-2" />
+        <div className="studio-card flex items-center justify-center py-14 text-sm text-[#5f6b67]">
+          <span className="loading loading-spinner loading-sm mr-2 text-[#0f5c4d]" />
           Loading scripts...
         </div>
       ) : (

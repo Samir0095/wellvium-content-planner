@@ -92,33 +92,40 @@ export function MarkPublishedModal({
   };
 
   return (
-    <div className="modal modal-open" role="dialog" aria-modal="true" aria-labelledby="pub-action-title">
-      <div className="modal-box max-w-md bg-white">
-        <h2 id="pub-action-title" className="text-lg font-semibold text-slate-900">
-          {mode === "publish" ? "Mark Content as Published" : "Edit Publishing Schedule"}
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          {publication.ideaTitle} — <span className="font-medium">{publication.platform}</span>
-        </p>
+    <div
+      className="studio-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pub-action-title"
+    >
+      <div className="studio-modal-box max-w-md">
+        <div className="border-b border-[#ece7dc] pb-3">
+          <h2 id="pub-action-title" className="font-editorial text-xl font-semibold text-[#12211d]">
+            {mode === "publish" ? "Mark Content as Published" : "Edit Publishing Schedule"}
+          </h2>
+          <p className="mt-1 text-xs text-[#6e7773]">
+            {publication.ideaTitle} — <span className="font-semibold">{publication.platform}</span>
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {validationError && (
-            <div className="alert alert-error py-2 text-sm text-white">
-              <span>{validationError}</span>
+            <div className="rounded-xl border border-[#e8bfb0] bg-[#fdf2ee] px-3 py-2 text-sm font-medium text-[#9a3412]">
+              {validationError}
             </div>
           )}
 
           {mode === "edit" ? (
             <div className="form-control">
               <label htmlFor="edit-scheduled-at" className="label py-1">
-                <span className="label-text font-medium text-slate-700">
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
                   Scheduled Date &amp; Time *
                 </span>
               </label>
               <input
                 id="edit-scheduled-at"
                 type="datetime-local"
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono text-sm"
                 value={scheduledAt}
                 onChange={(e) => setScheduledAt(e.target.value)}
               />
@@ -127,14 +134,14 @@ export function MarkPublishedModal({
             <>
               <div className="form-control">
                 <label htmlFor="actual-published-at" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">
+                  <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
                     Actual Publication Date &amp; Time *
                   </span>
                 </label>
                 <input
                   id="actual-published-at"
                   type="datetime-local"
-                  className="input input-bordered w-full bg-white"
+                  className="studio-input font-mono text-sm"
                   value={publishedAt}
                   onChange={(e) => setPublishedAt(e.target.value)}
                 />
@@ -142,14 +149,14 @@ export function MarkPublishedModal({
 
               <div className="form-control">
                 <label htmlFor="published-url" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">
+                  <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
                     Published Video URL *
                   </span>
                 </label>
                 <input
                   id="published-url"
                   type="url"
-                  className="input input-bordered w-full bg-white"
+                  className="studio-input"
                   placeholder="https://youtube.com/shorts/..."
                   value={publishedUrl}
                   onChange={(e) => setPublishedUrl(e.target.value)}
@@ -158,16 +165,16 @@ export function MarkPublishedModal({
             </>
           )}
 
-          <div className="modal-action">
+          <div className="modal-action pt-2">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-ghost rounded-xl"
               onClick={onClose}
               disabled={submitting}
             >
               Cancel
             </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <button type="submit" className="btn btn-primary rounded-xl" disabled={submitting}>
               {submitting
                 ? "Saving..."
                 : mode === "publish"

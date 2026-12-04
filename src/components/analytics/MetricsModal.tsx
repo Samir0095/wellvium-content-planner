@@ -72,31 +72,38 @@ export function MetricsModal({
   };
 
   return (
-    <div className="modal modal-open" role="dialog" aria-modal="true" aria-labelledby="metrics-modal-title">
-      <div className="modal-box max-w-lg bg-white">
-        <h2 id="metrics-modal-title" className="text-lg font-semibold text-slate-900">
-          Record Manual Performance Metrics
-        </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Manually entered metrics from your social platform analytics dashboard.
-        </p>
+    <div
+      className="studio-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="metrics-modal-title"
+    >
+      <div className="studio-modal-box max-w-lg">
+        <div className="border-b border-[#ece7dc] pb-3">
+          <h2 id="metrics-modal-title" className="font-editorial text-xl font-semibold text-[#12211d]">
+            Record Manual Performance Metrics
+          </h2>
+          <p className="mt-1 text-xs text-[#6e7773]">
+            Manually entered metrics from your social platform analytics dashboard.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {validationError && (
-            <div className="alert alert-error py-2 text-sm text-white">
-              <span>{validationError}</span>
+            <div className="rounded-xl border border-[#e8bfb0] bg-[#fdf2ee] px-3 py-2 text-sm font-medium text-[#9a3412]">
+              {validationError}
             </div>
           )}
 
           <div className="form-control">
             <label htmlFor="metric-publication" className="label py-1">
-              <span className="label-text font-medium text-slate-700">
+              <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
                 Published Video &amp; Platform *
               </span>
             </label>
             <select
               id="metric-publication"
-              className="select select-bordered w-full bg-white"
+              className="studio-select"
               value={publicationId}
               onChange={(e) => setPublicationId(Number(e.target.value))}
             >
@@ -111,13 +118,15 @@ export function MetricsModal({
           <div className="grid grid-cols-2 gap-4">
             <div className="form-control">
               <label htmlFor="metric-views" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Views *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Views *
+                </span>
               </label>
               <input
                 id="metric-views"
                 type="number"
                 min={0}
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono"
                 value={views}
                 onChange={(e) => setViews(Number(e.target.value))}
               />
@@ -125,13 +134,15 @@ export function MetricsModal({
 
             <div className="form-control">
               <label htmlFor="metric-likes" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Likes *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Likes *
+                </span>
               </label>
               <input
                 id="metric-likes"
                 type="number"
                 min={0}
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono"
                 value={likes}
                 onChange={(e) => setLikes(Number(e.target.value))}
               />
@@ -139,13 +150,15 @@ export function MetricsModal({
 
             <div className="form-control">
               <label htmlFor="metric-comments" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Comments *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Comments *
+                </span>
               </label>
               <input
                 id="metric-comments"
                 type="number"
                 min={0}
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono"
                 value={comments}
                 onChange={(e) => setComments(Number(e.target.value))}
               />
@@ -153,28 +166,32 @@ export function MetricsModal({
 
             <div className="form-control">
               <label htmlFor="metric-shares" className="label py-1">
-                <span className="label-text font-medium text-slate-700">Shares *</span>
+                <span className="label-text text-xs font-semibold uppercase tracking-wide text-[#4f5d58]">
+                  Shares *
+                </span>
               </label>
               <input
                 id="metric-shares"
                 type="number"
                 min={0}
-                className="input input-bordered w-full bg-white"
+                className="studio-input font-mono"
                 value={shares}
                 onChange={(e) => setShares(Number(e.target.value))}
               />
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
-            <span className="text-slate-600">Calculated Engagement Rate: </span>
-            <span className="font-semibold text-teal-700">{previewRate.toFixed(2)}%</span>
+          <div className="flex items-center justify-between rounded-xl border border-[#b8d8cf] bg-[#eef7f4] px-4 py-3 text-sm">
+            <span className="font-medium text-[#3b4d47]">Calculated Engagement Rate</span>
+            <span className="font-editorial text-lg font-bold tabular-nums text-[#0f5c4d]">
+              {previewRate.toFixed(2)}%
+            </span>
           </div>
 
-          <div className="modal-action">
+          <div className="modal-action pt-2">
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-ghost rounded-xl"
               onClick={onClose}
               disabled={submitting}
             >
@@ -182,7 +199,7 @@ export function MetricsModal({
             </button>
             <button
               type="submit"
-              className="btn btn-primary"
+              className="btn btn-primary rounded-xl"
               disabled={submitting || publishedItems.length === 0}
             >
               {submitting ? "Saving..." : "Save Manual Metrics"}

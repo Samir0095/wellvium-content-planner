@@ -109,3 +109,17 @@ Chronological record of milestones across all Waterfall SDLC phases.
 - **Git Commit References:** `34558e3`, `3984754` (`5ead663`), `720df25` (`1858895`), `ab38a0c` (`56aa8bb`), plus final documentation/evidence commit.
 - **Evidence Filenames:** `evidence/03-implementation/git-github/merge-conflict-resolution.txt`, `evidence/04-testing/unit-testing/vitest-coverage-report.txt`, `evidence/04-testing/playwright/playwright-e2e-report.txt`
 - **Pending Issues:** Push to GitHub remote to run `.github/workflows/ci.yml`, open PRs (1 rejected/revised, 1 accepted), and capture final screenshots.
+
+---
+
+### Milestone 8 — Editorial Studio UI Redesign & Consolidated Project Report
+- **Date:** 2026-12-04
+- **Waterfall Phase:** 6. Maintenance & Final Documentation
+- **Work Completed:**
+  - Redesigned the entire UI with a bespoke **Wellvium Editorial Studio** design system (`#F6F4EE` warm alabaster canvas, `#0E1F1B` deep forest sidebar, serif/sans/mono typography pairing, custom `.studio-card` surfaces, frosted modals, pillar quick-filter chips, 4-step lifecycle cards, teleprompter pacing meter, custom Recharts palette, and SVG radial goal rings) without altering MVC boundaries or test selectors.
+  - Authored the consolidated submission-ready Project Report (`docs/project-report.md`).
+- **Files Created/Affected:** `tailwind.config.ts`, `src/app/globals.css`, `src/components/**`, `src/app/**/page.tsx`, `docs/project-report.md`, `docs/development-log.md`, `README.md`
+- **Tests Performed:** `tsc --noEmit` (0 errors), `next lint` (0 warnings/errors), Vitest + coverage (`8/8` files, `24/24` tests), `next build`, and Playwright E2E.
+- **Git Commit Reference:** Pending Milestone 8 commit.
+- **Evidence Filenames:** `docs/project-report.md` + `evidence/06-final-application/` screenshots.
+- **Pending Issues:** Push to GitHub remote for PR & CI screenshots.

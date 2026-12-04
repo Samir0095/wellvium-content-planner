@@ -3,6 +3,7 @@ import path from "path";
 
 const e2eDbUrl = `file:${path.resolve(__dirname, "prisma/e2e.db").replace(/\\/g, "/")}`;
 const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
+const e2ePort = process.env.E2E_PORT ?? "3100";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -16,7 +17,7 @@ export default defineConfig({
   },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL: `http://127.0.0.1:${e2ePort}`,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -27,8 +28,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `${npmBin} run dev -- --port 3000`,
-    url: "http://127.0.0.1:3000/dashboard",
+    command: `${npmBin} run dev -- --port ${e2ePort}`,
+    url: `http://127.0.0.1:${e2ePort}/dashboard`,
     reuseExistingServer: false,
     timeout: 120000,
     env: {
