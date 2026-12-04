@@ -1,0 +1,715 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+% Paragraph rhythm without parskip package dependency
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\sloppy
+
+% Editorial Studio Color Palette
+\definecolor{emerald}{HTML}{0F5C4D}
+\definecolor{darkslate}{HTML}{0E1F1B}
+\definecolor{terracotta}{HTML}{C86D51}
+\definecolor{mintbg}{HTML}{F4F7F5}
+\definecolor{terracottabg}{HTML}{FDF3EF}
+\definecolor{muted}{HTML}{5A6E67}
+\definecolor{bordergray}{HTML}{C9D6D0}
+\definecolor{bodyink}{HTML}{1B2B26}
+
+\color{bodyink}
+
+% Custom Styled Section Commands (no external titlesec/fancyhdr needed)
+\newcommand{\WellSection}[1]{%
+  \vspace{0.9em}%
+  \section*{{\Large\bfseries\color{darkslate}#1}}%
+  \vspace{-0.5em}%
+  \noindent\textcolor{emerald}{\rule{\textwidth}{1pt}}\par%
+  \addcontentsline{toc}{section}{#1}%
+}
+\newcommand{\WellSubsection}[1]{%
+  \subsection*{{\large\bfseries\color{emerald}#1}}%
+  \addcontentsline{toc}{subsection}{#1}%
+}
+\newcommand{\WellSubsubsection}[1]{%
+  \subsubsection*{{\normalsize\bfseries\color{darkslate}#1}}%
+}
+
+% Native Page Style for Running Header & Footer
+\makeatletter
+\def\ps@wellvium{%
+  \def\@oddhead{\hfill\footnotesize\textcolor{muted}{Wellvium Content Planner \textbar{} CSE 3206 Software Engineering Project Report}}%
+  \def\@evenhead{\@oddhead}%
+  \def\@oddfoot{\footnotesize\textcolor{muted}{Department of CSE, RUET --- 22 Series}\hfill\footnotesize\textcolor{muted}{Page \thepage}}%
+  \def\@evenfoot{\@oddfoot}%
+}
+\makeatother
+\pagestyle{wellvium}
+
+\begin{document}
+
+% ==================== COVER PAGE ====================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\noindent\colorbox{darkslate}{\parbox{0.96\textwidth}{%
+  \vspace{0.8em}\centering
+  \textcolor{white}{\large\textbf{RAJSHAHI UNIVERSITY OF ENGINEERING \& TECHNOLOGY (RUET)}}\\[0.25em]
+  \textcolor{mintbg}{\normalsize Department of Computer Science \& Engineering}
+  \vspace{0.8em}
+}}
+
+\vspace{2.6em}
+{\large\bfseries\textcolor{terracotta}{CSE 3206 --- SOFTWARE ENGINEERING SESSIONAL (22 SERIES)}}
+
+\vspace{1.2em}
+{\Huge\bfseries\textcolor{darkslate}{Wellvium Content Planner}}
+
+\vspace{0.7em}
+{\large\textcolor{muted}{Open-Ended Full-Stack Software Engineering Project Report\\Editorial Content Lifecycle Management System (CO4, PO12)}}
+
+\vspace{1.8em}
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.92\textwidth}{%
+  \vspace{0.6em}
+  \textbf{\textcolor{emerald}{Engineering Snapshot}}\\[0.35em]
+  \small
+  \textbf{Architecture \& Stack:} Next.js 14 (App Router), React, TypeScript, Tailwind CSS, DaisyUI, Recharts, Prisma ORM, SQLite\\
+  \textbf{Design Patterns:} State (Behavioral), Observer (Behavioral), Factory Method (Creational) across strict MVC layers\\
+  \textbf{Verification \& SQA:} Vitest TDD + \texttt{vi.mock} DB Isolation (24/24 Passed, 86.45\% Stmts), Playwright E2E, GitHub Actions CI
+  \vspace{0.6em}
+}}
+
+\vspace{2.0em}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{0.28\textwidth}p{0.64\textwidth}@{}}
+  \toprule
+  \textbf{Report Metadata} & \textbf{Details} \\
+  \midrule
+  Project Title & Wellvium Content Planner --- Creator Content Lifecycle \& Strategy Suite \\
+  Course Code \& Title & CSE 3206 --- Software Engineering Sessional (Open-Ended Project: CO4, PO12) \\
+  Process Model & Classic Waterfall SDLC with Milestone Verification \& Feedback Gates \\
+  Submitted By & Name: \textbf{[Your Full Name]} \textbar{} Roll No: \textbf{[22XXXXX]} \textbar{} Series: 22 \\
+  Submitted To & Course Instructor, Department of CSE, RUET \\
+  Repository Mode & Git / GitHub Feature-Branch Workflow + CI Pipeline (\texttt{main @ 48c44df}) \\
+  Submission Date & December 2026 \\
+  \bottomrule
+\end{tabular}
+
+\vfill
+{\small\textcolor{muted}{Compiled from verified project documentation and automated test artifacts.}}
+\end{titlepage}
+
+\clearpage
+\tableofcontents
+\listoffigures
+\clearpage
+
+\textbf{University:} Rajshahi University of Engineering \& Technology (RUET) \textbf{Department:} Department of Computer Science \& Engineering \textbf{Course:} CSE 3206 -- Software Engineering Sessional (22 Series) \textbf{Project Title:} Wellvium Content Planner --- Personal Content Planning and Performance Tracking System \textbf{Date:} 2026-12-04
+
+\WellSection{Executive Summary}
+
+\textbf{Wellvium Content Planner} is a full-stack, single-user local web application built to organize the short-form video production lifecycle for \textbf{Wellvium}, an English-language health and wellness brand targeting audiences in the USA, UK, Canada, and Australia. It unifies five functional modules---\textbf{Content Idea Management}, \textbf{Script Management}, \textbf{Publishing Tracker}, \textbf{Performance Tracker}, and \textbf{Publishing Goals \& Pillar Balance}---alongside an executive \textbf{Dashboard} and local in-app notifications.
+
+The project follows the \textbf{Waterfall SDLC}, enforces deliberate \textbf{Model-View-Controller (MVC)} separation in \textbf{Next.js (App Router) + TypeScript + Prisma + SQLite}, implements \textbf{three GoF design patterns across two categories} (\textbf{State} [Behavioral], \textbf{Observer} [Behavioral], and \textbf{Factory Method} [Creational]), applies \textbf{Test-Driven Development (TDD)} and \textbf{dependency mocking (\texttt{\textcolor{emerald}{vi.\allowbreak{}mock}})} with \textbf{Vitest}, and adopts \textbf{Playwright} and \textbf{GitHub Actions CI} as self-directed tools beyond the sessional syllabus.
+
+\WellSection{1. Project Overview \& Problem Statement}
+
+\WellSubsection{1.1 Background}
+
+Wellvium produces short-form educational videos across \textbf{five content pillars}:
+
+\begin{enumerate}
+  \item Brain Health \& Psychology
+  \item Human Body \& Health Facts
+  \item Sleep \& Recovery
+  \item Nutrition \& Fitness
+  \item Healthy Habits \& Lifestyle
+\end{enumerate}
+
+Videos are published across four platforms: \textbf{YouTube Shorts}, \textbf{Facebook Reels}, \textbf{Instagram Reels}, and \textbf{TikTok}.
+
+\WellSubsection{1.2 Problem Statement \& Solution}
+
+Managing ideas in notes apps, scripts in separate documents, publishing schedules in calendars, and metrics in spreadsheets leads to fragmented production tracking, invalid workflow jumps, missing platform links, and no cross-platform performance visibility. \textbf{Wellvium Content Planner} centralizes the entire single-user workflow in one local SQLite-backed application with zero paid hosting or external APIs.
+
+\WellSubsection{1.3 Five Functional Modules (+ Dashboard)}
+
+\begin{enumerate}
+  \item \textbf{Module 1 --- Content Idea Management (\texttt{\textcolor{emerald}{/\allowbreak{}ideas}}):} Create, edit, delete (with confirmation), categorize (5 pillars), prioritize (\texttt{\textcolor{emerald}{LOW}}, \texttt{\textcolor{emerald}{MEDIUM}}, \texttt{\textcolor{emerald}{HIGH}}), search by title, filter by category/status, and advance lifecycle states.
+  \item \textbf{Module 2 --- Script Management (\texttt{\textcolor{emerald}{/\allowbreak{}scripts}}):} Author 1-to-1 scripts linked to ideas with narration, scene-by-scene visual cues, real-time word count, and configurable Words-Per-Minute (WPM) duration estimation.
+  \item \textbf{Module 3 --- Publishing Tracker (\texttt{\textcolor{emerald}{/\allowbreak{}publishing}}):} Schedule one video across multiple platforms (stored as separate normalized \texttt{\textcolor{emerald}{Publication}} database rows per platform), edit schedules, mark as \texttt{\textcolor{emerald}{PUBLISHED}}, and save live video URLs.
+  \item \textbf{Module 4 --- Performance Tracker (\texttt{\textcolor{emerald}{/\allowbreak{}analytics}}):} Manually record \texttt{\textcolor{emerald}{views}}, \texttt{\textcolor{emerald}{likes}}, \texttt{\textcolor{emerald}{comments}}, and \texttt{\textcolor{emerald}{shares}}; safely compute Engagement Rate \texttt{\textcolor{emerald}{((Likes + Comments + Shares) /\allowbreak{} Views) x 100}} (returning \texttt{\textcolor{emerald}{0}} when \texttt{\textcolor{emerald}{Views = 0}}); compare platforms via Recharts; rank top videos; and filter by platform \& date range.
+  \item \textbf{Module 5 --- Publishing Goals \& Pillar Balance (\texttt{\textcolor{emerald}{/\allowbreak{}goals}}):} Define target video counts per Wellvium pillar/platform within date ranges, track live completion from \texttt{\textcolor{emerald}{PUBLISHED}} records, and inspect 5-pillar content balance.
+  \item \textbf{Dashboard (\texttt{\textcolor{emerald}{/\allowbreak{}dashboard}}):} Displays KPI counts, upcoming schedule timeline, recent content activity, manual performance summary, and Observer-generated in-app notifications.
+\end{enumerate}
+
+\WellSection{2. Software Process Model (Waterfall Model)}
+
+We selected the \textbf{Waterfall Model} with documented defect feedback from Testing back to Implementation/Design:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_waterfall.png}
+  \caption{Waterfall SDLC process phases, deliverables, and verification feedback loop.}
+\end{figure}
+
+\textbf{Justification:}
+
+\begin{itemize}
+  \item \textbf{Stable, Deterministic Requirements:} Fixed categories, priorities, platforms, 4-state lifecycle, and engagement rate formula were known upfront.
+  \item \textbf{Bounded Single-User Scope:} No authentication, payments, or external API discovery uncertainty.
+  \item \textbf{Academic Traceability:} Supports clean phase-gated artifacts, early test planning, and a 1-to-1 Requirements Traceability Matrix (\texttt{\textcolor{emerald}{FR-*}} -> \texttt{\textcolor{emerald}{Design}} -> \texttt{\textcolor{emerald}{Code}} -> \texttt{\textcolor{emerald}{TC-*}}).
+\end{itemize}
+
+\textit{(Full phase breakdown in process-model.md.)}
+
+\WellSection{3. Requirements Analysis \& Use Cases}
+
+\begin{itemize}
+  \item \textbf{Functional Requirements (\texttt{\textcolor{emerald}{FR-01}}--\texttt{\textcolor{emerald}{FR-29}}):} Cover all 5 modules, State transitions, Observer/Factory notifications, and Dashboard aggregation (srs.md).
+  \item \textbf{Non-Functional Requirements (\texttt{\textcolor{emerald}{NFR-01}}--\texttt{\textcolor{emerald}{NFR-07}}):} Usability, Maintainability (strict MVC), Reliability, Local Performance (\texttt{\textcolor{emerald}{< 300 ms}}), Data Integrity (FKs \& unique constraints), Input Validation, and Offline Portability.
+  \item \textbf{Primary Actor:} \textbf{Wellvium Owner} (\texttt{\textcolor{emerald}{UC-01}}--\texttt{\textcolor{emerald}{UC-11}} in use-case.md).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig2_usecase.png}
+  \caption{System Use Case diagram mapping the single Content Creator actor across 6 boundaries.}
+\end{figure}
+
+\WellSection{4. System Design, MVC Architecture \& Database}
+
+\WellSubsection{4.1 Deliberate MVC Separation in Next.js}
+
+Next.js App Router does not enforce MVC automatically; separation is enforced explicitly:
+
+\begin{itemize}
+  \item \textbf{View (`src/app/}/page.tsx\texttt{\textcolor{emerald}{, }}src/components/\textbf{`):} Editorial UI (Tailwind CSS + DaisyUI + Recharts); zero Prisma imports or business math.
+  \item \textbf{Controller (`src/app/api/}/route.ts\texttt{\textcolor{emerald}{, }}src/controllers/\textbf{`):} HTTP JSON parsing, error status mapping (\texttt{\textcolor{emerald}{AppError}} -> \texttt{\textcolor{emerald}{400/\allowbreak{}404/\allowbreak{}409}}), delegation to Services.
+  \item \textbf{Service \& Pattern Layer (`src/services/}\texttt{\textcolor{emerald}{, }}src/patterns/\textbf{`):} Domain rules, duration/engagement calculations, goal progress, State transitions, Observer dispatch, and Factory creation.
+  \item \textbf{Model (\texttt{\textcolor{emerald}{prisma/\allowbreak{}schema.\allowbreak{}prisma}}, `src/models/}`):** Normalized SQLite schema via Prisma ORM, repositories, and input validators.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig3_mvc.png}
+  \caption{Deliberate MVC layered architecture implemented inside Next.js App Router.}
+\end{figure}
+
+\WellSubsection{4.2 Database ER Diagram (6 Normalized Entities)}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig4_er.png}
+  \caption{Normalized 6-entity SQLite schema managed via Prisma ORM.}
+\end{figure}
+
+\textit{(Sequence diagrams, Activity diagram, and UI wireframes are detailed in system-design.md.)}
+
+\WellSection{5. Design Patterns (3 Patterns Across 2 Categories)}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.122\textwidth}>{\raggedright\arraybackslash}p{0.074\textwidth}>{\raggedright\arraybackslash}p{0.244\textwidth}>{\raggedright\arraybackslash}p{0.244\textwidth}>{\raggedright\arraybackslash}p{0.244\textwidth}@{}}
+  \toprule
+  \textbf{Pattern} & \textbf{Category} & \textbf{Problem Solved} & \textbf{Alternative Rejected} & \textbf{Implementation Path} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Pattern} & \textbf{Category} & \textbf{Problem Solved} & \textbf{Alternative Rejected} & \textbf{Implementation Path} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{1. State Pattern} & \textbf{Behavioral} & Enforces valid sequential production stages (\texttt{\textcolor{emerald}{IDEA -> SCRIPTED -> READY\_FOR\_PUBLISHING -> PUBLISHED}}) and prevents skipping or backward regression. & Centralized \texttt{\textcolor{emerald}{switch (status)}} helper or scattered \texttt{\textcolor{emerald}{if/\allowbreak{}else}} guards in controllers (harder to audit and violates Open/Closed). & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}state/\allowbreak{}}} (\texttt{\textcolor{emerald}{ContentState}}, \texttt{\textcolor{emerald}{IdeaState}}, \texttt{\textcolor{emerald}{ScriptedState}}, \texttt{\textcolor{emerald}{ReadyForPublishingState}}, \texttt{\textcolor{emerald}{PublishedState}}, \texttt{\textcolor{emerald}{ContentStateContext}}) \\
+  \textbf{2. Observer Pattern} & \textbf{Behavioral} & Decouples domain workflows (state change, publishing, deadline check, goal achievement) from local in-app notification persistence. & Hardcoding \texttt{\textcolor{emerald}{notificationModel.\allowbreak{}create}} calls directly inside \texttt{\textcolor{emerald}{IdeaService}}, \texttt{\textcolor{emerald}{PublishingService}}, and \texttt{\textcolor{emerald}{GoalService}} (tight coupling). & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}observer/\allowbreak{}}} (\texttt{\textcolor{emerald}{ContentEventSubject}}, \texttt{\textcolor{emerald}{ContentObserver}}, \texttt{\textcolor{emerald}{InAppNotificationObserver}}) \\
+  \textbf{3. Factory Method} & \textbf{Creational} & Encapsulates construction and \texttt{\textcolor{emerald}{dedupeKey}} formatting for 4 distinct notification types without polluting \texttt{\textcolor{emerald}{InAppNotificationObserver}}. & Inline \texttt{\textcolor{emerald}{switch (event.\allowbreak{}type)}} inside \texttt{\textcolor{emerald}{InAppNotificationObserver.\allowbreak{}update()}} or a mutable global Singleton manager. & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}factory/\allowbreak{}}} (\texttt{\textcolor{emerald}{NotificationCreator}}, \texttt{\textcolor{emerald}{NotificationFactory}}, 4 concrete creators) \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig5_state.png}
+  \caption{Behavioral State Pattern enforcing IdeaStatus lifecycle guards.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig6_patterns.png}
+  \caption{Behavioral Observer Notification Bus and Creational Factory Method goal strategies.}
+\end{figure}
+
+\WellSection{6. Software Testing, TDD, Mocking \& SQA}
+
+\WellSubsection{6.1 Testing Strategy \& TDD / Mocking Evidence}
+
+\begin{itemize}
+  \item \textbf{TDD (Red -> Green -> Refactor):} Applied when developing \texttt{\textcolor{emerald}{NotificationFactory}} (\texttt{\textcolor{emerald}{tests/\allowbreak{}unit/\allowbreak{}notification-factory.\allowbreak{}test.\allowbreak{}ts}}) and Module 5 \texttt{\textcolor{emerald}{goalService}} (\texttt{\textcolor{emerald}{tests/\allowbreak{}unit/\allowbreak{}goal-service-tdd.\allowbreak{}test.\allowbreak{}ts}}). Tests were written and run first to observe Red import/assertion failures before implementing production modules.
+  \item \textbf{Dependency Isolation with Mocks (\texttt{\textcolor{emerald}{vi.\allowbreak{}mock}}):} services-mocked.test.ts and goal-service-tdd.test.ts mock \texttt{\textcolor{emerald}{contentIdeaModel}}, \texttt{\textcolor{emerald}{publicationModel}}, \texttt{\textcolor{emerald}{goalModel}}, and \texttt{\textcolor{emerald}{contentEventSubject}} to test service business rules without touching SQLite.
+  \item \textbf{Integration, Component \& E2E Tests:}
+  \item \texttt{\textcolor{emerald}{tests/\allowbreak{}integration/\allowbreak{}api-and-db.\allowbreak{}test.\allowbreak{}ts}} runs controllers + services against isolated \texttt{\textcolor{emerald}{prisma/\allowbreak{}test.\allowbreak{}db}}.
+  \item \texttt{\textcolor{emerald}{tests/\allowbreak{}component/\allowbreak{}ui-components.\allowbreak{}test.\allowbreak{}tsx}} tests React modals and live script/metric calculators via React Testing Library.
+  \item \texttt{\textcolor{emerald}{tests/\allowbreak{}e2e/\allowbreak{}wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}} runs the full 5-module user journey in Chromium via Playwright against isolated \texttt{\textcolor{emerald}{prisma/\allowbreak{}e2e.\allowbreak{}db}}.
+\end{itemize}
+
+\WellSubsection{6.2 Actual Verified Results \& Quality Metrics}
+
+\begin{itemize}
+  \item \textbf{TypeScript (\texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run typecheck}}):} Passed (\texttt{\textcolor{emerald}{0}} errors).
+  \item \textbf{ESLint (\texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run lint}}):} Passed (\texttt{\textcolor{emerald}{0}} warnings or errors).
+  \item \textbf{Vitest (\texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:coverage}}):} \textbf{8/8 test files, 24/24 tests passed (100\%)}:
+  \item Overall tracked coverage (\texttt{\textcolor{emerald}{controllers}}, \texttt{\textcolor{emerald}{models}}, \texttt{\textcolor{emerald}{patterns}}, \texttt{\textcolor{emerald}{services}}): \textbf{86.45\% Statements}, \textbf{73.86\% Branches}, \textbf{96.05\% Functions}.
+  \item \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}factory/\allowbreak{}}}: \textbf{100\%} Statements \& Branches (\texttt{\textcolor{emerald}{creators/\allowbreak{}}}: \textbf{87.69\%}).
+  \item \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}state/\allowbreak{}}}: \textbf{100\%} Statements, \textbf{95.83\%} Branches.
+  \item \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}}}: \textbf{89.39\%} Statements, \textbf{96.42\%} Functions.
+  \item \textbf{Playwright E2E (\texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:e2e}}):} \textbf{1/1 Chromium end-to-end workflow passed} across all 5 modules + Dashboard with \texttt{\textcolor{emerald}{0}} page errors (\texttt{\textcolor{emerald}{TC-03}}, \texttt{\textcolor{emerald}{TC-14}}, \texttt{\textcolor{emerald}{TC-30}}).
+  \item \textbf{Defects Resolved (\texttt{\textcolor{emerald}{DEF-01}}, \texttt{\textcolor{emerald}{DEF-02}}):} Logged with root cause and regression test references in sqa-plan.md.
+\end{itemize}
+
+\WellSection{7. Configuration Management (Git / GitHub) \& CI/CD}
+
+\begin{itemize}
+  \item \textbf{Feature Branch Convention:} \texttt{\textcolor{emerald}{feature/\allowbreak{}factory-pattern-and-mocks}}, \texttt{\textcolor{emerald}{feature/\allowbreak{}publishing-goals}}, \texttt{\textcolor{emerald}{feature/\allowbreak{}github-actions-ci}}.
+  \item \textbf{Merge Conflict Demonstration \& Resolution:} Merging \texttt{\textcolor{emerald}{feature/\allowbreak{}github-actions-ci}} into \texttt{\textcolor{emerald}{main}} after \texttt{\textcolor{emerald}{feature/\allowbreak{}publishing-goals}} produced a genuine content conflict in \texttt{\textcolor{emerald}{README.\allowbreak{}md}} (Section 2). Both Vitest mocking details and GitHub Actions CI details were preserved manually and committed (\texttt{\textcolor{emerald}{56aa8bb}}); exact conflict markers are archived in merge-conflict-resolution.txt.
+  \item \textbf{Continuous Integration (\texttt{\textcolor{emerald}{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}}):} Automatically runs \texttt{\textcolor{emerald}{prisma generate}}, \texttt{\textcolor{emerald}{typecheck}}, \texttt{\textcolor{emerald}{lint}}, \texttt{\textcolor{emerald}{test:coverage}}, \texttt{\textcolor{emerald}{build}}, and \texttt{\textcolor{emerald}{playwright test}} on \texttt{\textcolor{emerald}{push}} and \texttt{\textcolor{emerald}{pull\_request}}.
+  \item \textbf{GitHub Pull Requests (for Submission Screenshots):} Follow git-workflow-and-conflict.md after pushing to your GitHub remote to capture 1 rejected/revised PR, 1 accepted PR, and green CI status.
+\end{itemize}
+
+\WellSection{8. New Tool / Technique (Self-Directed Learning)}
+
+Since the CSE 3206 sessional practiced \textbf{Git, GitHub, and Google Test (\texttt{\textcolor{emerald}{gtest}})}, two modern SE tools beyond the syllabus were learned and applied:
+
+\begin{enumerate}
+  \item \textbf{Playwright (vs. Selenium WebDriver):} Chosen for built-in auto-waiting, isolated browser contexts, automatic Next.js \texttt{\textcolor{emerald}{webServer}} management, and DOM error-context snapshots---which directly caught \texttt{\textcolor{emerald}{DEF-01}}.
+  \item \textbf{GitHub Actions CI (vs. Jenkins):} Chosen for serverless YAML CI tightly integrated with GitHub Pull Requests without maintaining an external Jenkins server.
+\end{enumerate}
+
+\clearpage
+\WellSection{9. Learning Log, Reflection Essay \& AI Usage Declaration}
+
+\textbf{Course:} CSE 3206 -- Software Engineering Sessional (22 Series) \textbf{Project:} Wellvium Content Planner \textbf{Self-Directed Tools Learned Beyond Sessional (\texttt{\textcolor{emerald}{Git, GitHub, gtest}}):}
+
+\begin{enumerate}
+  \item \textbf{Playwright} (Automated Cross-Browser End-to-End Testing --- compared against \textbf{Selenium WebDriver})
+  \item \textbf{GitHub Actions CI} (Automated CI/CD Pipeline --- compared against \textbf{Jenkins})
+\end{enumerate}
+
+\WellSubsection{1. New Tool Comparison \& Justification}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.229\textwidth}>{\raggedright\arraybackslash}p{0.351\textwidth}>{\raggedright\arraybackslash}p{0.351\textwidth}@{}}
+  \toprule
+  \textbf{Aspect} & \textbf{Chosen Tool: \textbf{Playwright}} & \textbf{Rejected Alternative: \textbf{Selenium WebDriver}} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Aspect} & \textbf{Chosen Tool: \textbf{Playwright}} & \textbf{Rejected Alternative: \textbf{Selenium WebDriver}} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{Waiting \& Flakiness} & Built-in auto-waiting for element visibility, enabled state, and navigation. & Often requires manual \texttt{\textcolor{emerald}{WebDriverWait}} / sleep tuning for React/Next.js hydration. \\
+  \textbf{Browser \& Server Lifecycle} & Native \texttt{\textcolor{emerald}{webServer}} hook launches and tears down Next.js automatically; captures trace \& screenshot on failure. & Separate driver binary/server orchestration and custom screenshot hooks needed. \\
+  \textbf{Real Project Usage} & Verified the full 5-module user journey (\texttt{\textcolor{emerald}{tests/\allowbreak{}e2e/\allowbreak{}wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}}) against isolated \texttt{\textcolor{emerald}{prisma/\allowbreak{}e2e.\allowbreak{}db}}, catching \texttt{\textcolor{emerald}{DEF-01}} (\texttt{\textcolor{emerald}{ScheduleModal}} async state race). & --- \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.179\textwidth}>{\raggedright\arraybackslash}p{0.375\textwidth}>{\raggedright\arraybackslash}p{0.375\textwidth}@{}}
+  \toprule
+  \textbf{Aspect} & \textbf{Chosen CI Tool: \textbf{GitHub Actions}} & \textbf{Rejected Alternative: \textbf{Jenkins}} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Aspect} & \textbf{Chosen CI Tool: \textbf{GitHub Actions}} & \textbf{Rejected Alternative: \textbf{Jenkins}} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{Hosting \& Setup} & Serverless YAML workflow (\texttt{\textcolor{emerald}{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}}) triggered directly on \texttt{\textcolor{emerald}{push}} and \texttt{\textcolor{emerald}{pull\_request}}. & Requires maintaining a dedicated Jenkins server/agent and plugin updates. \\
+  \textbf{Real Project Usage} & Executes \texttt{\textcolor{emerald}{prisma generate}}, \texttt{\textcolor{emerald}{tsc --noEmit}}, \texttt{\textcolor{emerald}{eslint}}, \texttt{\textcolor{emerald}{vitest --coverage}}, \texttt{\textcolor{emerald}{next build}}, and \texttt{\textcolor{emerald}{playwright test}} on Ubuntu CI runners. & --- \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{2. Learning Log}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.068\textwidth}>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.224\textwidth}>{\raggedright\arraybackslash}p{0.224\textwidth}>{\raggedright\arraybackslash}p{0.224\textwidth}@{}}
+  \toprule
+  \textbf{Date} & \textbf{Activity / Topic} & \textbf{Challenge Encountered} & \textbf{Resource Used \& Evaluation} & \textbf{Outcome} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Date} & \textbf{Activity / Topic} & \textbf{Challenge Encountered} & \textbf{Resource Used \& Evaluation} & \textbf{Outcome} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{2026-12-04} & \textbf{Prisma + Vitest Mocking (\texttt{\textcolor{emerald}{vi.\allowbreak{}mock}})} & Unlike \texttt{\textcolor{emerald}{gtest}}/\texttt{\textcolor{emerald}{gmock}} in C++, TypeScript ES imports hoist above test setup code. Setting \texttt{\textcolor{emerald}{DATABASE\_URL}} naively caused \texttt{\textcolor{emerald}{ReferenceError}} on hoisted imports. & Vitest official docs on \texttt{\textcolor{emerald}{vi.\allowbreak{}hoisted()}} and \texttt{\textcolor{emerald}{vi.\allowbreak{}mock()}}. Very clear once hoisting semantics were understood. & Built isolated DB integration tests and pure mocked unit tests (\texttt{\textcolor{emerald}{services-mocked.\allowbreak{}test.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{goal-service-tdd.\allowbreak{}test.\allowbreak{}ts}}). \\
+  \textbf{2026-12-04} & \textbf{Playwright E2E \& Hydration Timing} & Playwright exposed a real UI race (\texttt{\textcolor{emerald}{DEF-01}}): \texttt{\textcolor{emerald}{ScheduleModal}} reset checkboxes in \texttt{\textcolor{emerald}{useEffect}} after opening, dropping a second platform click. & Playwright trace/error-context snapshots + React state docs. Error context made diagnosing the exact DOM state effortless. & Refactored modal to mount conditionally with synchronous state; \texttt{\textcolor{emerald}{TC-14}} \& \texttt{\textcolor{emerald}{TC-30}} passed reliably. \\
+  \textbf{2026-12-04} & \textbf{GitHub Actions Cross-Platform CI} & Windows commands (\texttt{\textcolor{emerald}{npm.\allowbreak{}cmd}}, \texttt{\textcolor{emerald}{npx.\allowbreak{}cmd}}) break on \texttt{\textcolor{emerald}{ubuntu-latest}} CI runners; \texttt{\textcolor{emerald}{next/\allowbreak{}font/\allowbreak{}google}} also failed offline builds (\texttt{\textcolor{emerald}{DEF-02}}). & GitHub Actions Node/Playwright official workflow docs. Concise and directly applicable. & Parameterized \texttt{\textcolor{emerald}{npm}}/\texttt{\textcolor{emerald}{npx}} by \texttt{\textcolor{emerald}{process.\allowbreak{}platform}} and removed external Google Font fetch. \\
+  \textbf{2026-12-04} & \textbf{Git Branching \& Merge Conflict} & \texttt{\textcolor{emerald}{feature/\allowbreak{}publishing-goals}} and \texttt{\textcolor{emerald}{feature/\allowbreak{}github-actions-ci}} edited overlapping lines in \texttt{\textcolor{emerald}{README.\allowbreak{}md}}. & Pro Git branching chapter + local \texttt{\textcolor{emerald}{git merge --no-ff}} practice. & Resolved conflict preserving both Testing/Mocking and CI documentation cleanly. \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{3. Reflection Essay (521 Words)}
+
+Building Wellvium Content Planner pushed me beyond writing code that merely works locally into applying disciplined software engineering practices from requirements through continuous integration. In our CSE 3206 sessional, we practiced Git, GitHub, and Google Test (\texttt{\textcolor{emerald}{gtest}}), so adopting a full-stack TypeScript ecosystem alongside Playwright end-to-end testing and GitHub Actions CI required deliberate self-directed learning.
+
+My central technical decision was pairing strict Model-View-Controller separation in Next.js with three complementary GoF design patterns---State, Observer, and Factory Method---and choosing Playwright over Selenium for browser testing, alongside GitHub Actions over Jenkins for CI. Because Next.js App Router blurs client and server boundaries, putting Prisma queries inside React components or business rules inside route handlers would have made unit testing slow and fragile. Isolating persistence inside \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}}} and domain workflows inside \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}}} allowed me to apply Test-Driven Development with Vitest and \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}}, mocking database repositories in \texttt{\textcolor{emerald}{services-mocked.\allowbreak{}test.\allowbreak{}ts}} and \texttt{\textcolor{emerald}{goal-service-tdd.\allowbreak{}test.\allowbreak{}ts}} much like \texttt{\textcolor{emerald}{gmock}} isolates C++ dependencies. Choosing Playwright over Selenium proved especially valuable for a modern React application: Playwright's automatic actionability checks, isolated Chromium contexts, and built-in failure context snapshots eliminated brittle \texttt{\textcolor{emerald}{sleep}} calls while catching real concurrency defects. Similarly, choosing GitHub Actions over Jenkins avoided infrastructure overhead and ensured every pull request runs type-checking, linting, unit/integration coverage, production builds, and Playwright E2E checks automatically.
+
+Several concrete challenges tested my understanding during development. First, because Vitest hoists \texttt{\textcolor{emerald}{import}} and \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} calls before top-level statements, my initial attempt to isolate SQLite \texttt{\textcolor{emerald}{test.\allowbreak{}db}} failed with a module initialization error until I learned how \texttt{\textcolor{emerald}{vi.\allowbreak{}hoisted()}} controls execution order. Second, Playwright uncovered defect \texttt{\textcolor{emerald}{DEF-01}} inside \texttt{\textcolor{emerald}{ScheduleModal}}: a \texttt{\textcolor{emerald}{useEffect}} hook asynchronously reset selected platforms after modal render, silently discarding a rapid second checkbox click. Refactoring the modal to mount conditionally with synchronous initial state taught me why automated browser tests catch subtle timing bugs that manual clicking often misses. Third, verifying the production build offline exposed \texttt{\textcolor{emerald}{DEF-02}}, where \texttt{\textcolor{emerald}{next/\allowbreak{}font/\allowbreak{}google}} attempted an external network fetch during compilation; switching to system sans-serif typography restored true offline portability. Finally, configuring \texttt{\textcolor{emerald}{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}} highlighted cross-platform fragility when Windows-specific \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd}} calls had to be generalized for \texttt{\textcolor{emerald}{ubuntu-latest}} runners, and merging two parallel feature branches produced an authentic conflict in \texttt{\textcolor{emerald}{README.\allowbreak{}md}} that required careful manual reconciliation.
+
+Evaluating my learning resources honestly, official documentation from Playwright, Vitest, Prisma, and GitHub Actions provided the most accurate mental models, especially for subtle mechanics like Vitest hoisting and Playwright strict-mode locators. Short blog tutorials were helpful for initial Next.js scaffolding, though some contained outdated App Router patterns that conflicted with Next.js 15's asynchronous \texttt{\textcolor{emerald}{params}} contract. I also used an AI coding assistant (Antigravity) to accelerate boilerplate creation, review edge cases, and organize SDLC documentation; critically, running real builds and tests caught assumptions that needed correction, reinforcing that AI output must always be verified through deterministic tests and code review.
+
+Looking ahead, my realistic next skill to learn is \textbf{API contract documentation and schema validation using OpenAPI/Swagger with Zod}. While this project validates requests cleanly via custom TypeScript validators and tests them end-to-end, generating a formal OpenAPI 3.0 specification directly from runtime schemas would make API contracts self-documenting, catch frontend/backend payload drift earlier, and integrate naturally into the CI pipeline I built here.
+
+\WellSubsection{4. AI Tool Usage Declaration}
+
+In accordance with the CSE 3206 course policy, \textbf{Antigravity (Gemini)} was used as an AI development assistant during this project for:
+
+\begin{itemize}
+  \item Drafting and structuring SRS, UML Mermaid diagrams, and SQA documentation templates.
+  \item Scaffolding repetitive MVC CRUD boilerplate, Tailwind/DaisyUI forms, and Vitest/Playwright test skeletons.
+  \item Assisting with debugging (\texttt{\textcolor{emerald}{vi.\allowbreak{}hoisted}} order, \texttt{\textcolor{emerald}{DEF-01}} modal state race, \texttt{\textcolor{emerald}{DEF-02}} offline font build, and cross-platform CI scripts).
+\end{itemize}
+
+All architectural decisions, database schemas, design pattern implementations, test cases, and Git merges were reviewed, executed, and verified directly in the local codebase and test runners so every component can be explained in the live viva.
+
+\clearpage
+\WellSection{Appendix A: Detailed Test Case Execution Matrix (TC-01 to TC-30)}
+
+\textbf{Version:} 1.1 (Executed Results Recorded) \textbf{Date:} 2026-12-04 \textbf{Execution Sources:} \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:coverage}} (Vitest: 5 files, 16 tests passed) \& \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:e2e}} (Playwright Chromium: 1 E2E workflow passed)
+
+\WellSubsection{1. Black-Box Test Cases (Functional, Equivalence Partitioning \& Boundary Values)}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.028\textwidth}>{\raggedright\arraybackslash}p{0.060\textwidth}>{\raggedright\arraybackslash}p{0.094\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.025\textwidth}@{}}
+  \toprule
+  \textbf{Test ID} & \textbf{Req ID} & \textbf{Level / Type} & \textbf{Description} & \textbf{Preconditions} & \textbf{Input} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Test ID} & \textbf{Req ID} & \textbf{Level / Type} & \textbf{Description} & \textbf{Preconditions} & \textbf{Input} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{9}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{TC-01} & FR-01, FR-02, FR-03 & Black-Box / Integration & Create a valid content idea & Clean DB & \texttt{\textcolor{emerald}{title: "Morning Sunlight \& Cortisol"}}, \texttt{\textcolor{emerald}{category: "Sleep \& Recovery"}}, \texttt{\textcolor{emerald}{priority: "HIGH"}}, \texttt{\textcolor{emerald}{description: "60s explainer"}} & HTTP 201; idea created with \texttt{\textcolor{emerald}{status = "IDEA"}} and valid \texttt{\textcolor{emerald}{id}} \& \texttt{\textcolor{emerald}{createdAt}} & Returned HTTP 201; \texttt{\textcolor{emerald}{idea.\allowbreak{}status === "IDEA"}} with generated ID (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-02} & FR-01, FR-02 & Black-Box / Integration & Reject idea with empty title or invalid category & Clean DB & \texttt{\textcolor{emerald}{title: "   "}}, \texttt{\textcolor{emerald}{category: "Crypto News"}}, \texttt{\textcolor{emerald}{priority: "HIGH"}} & HTTP 400 validation error; no DB row created & Returned HTTP 400 validation error; DB unchanged (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-03} & FR-04, FR-05 & Black-Box / Component \& E2E & Edit idea and delete idea with confirmation & Idea exists in \texttt{\textcolor{emerald}{/\allowbreak{}ideas}} & Edit title to \texttt{\textcolor{emerald}{"Edited Temporary Draft"}}; then click Delete \& confirm modal & Updated title persists; after delete confirmation, idea is removed from list \& DB & Modal edit saved, Delete confirmation required, item removed from table \& DB (\texttt{\textcolor{emerald}{ui-components.\allowbreak{}test.\allowbreak{}tsx}}, \texttt{\textcolor{emerald}{wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-04} & FR-06 & Black-Box / Integration & Search ideas by title and filter by category \& status & Multiple ideas exist across categories/statuses & \texttt{\textcolor{emerald}{search: "Sunlight"}}, \texttt{\textcolor{emerald}{category: "Sleep \& Recovery"}}, \texttt{\textcolor{emerald}{status: "IDEA"}} & Returns only ideas matching all active filters & Returned exactly 1 matching idea (\texttt{\textcolor{emerald}{"Morning Sunlight \& Cortisol"}}) & \textbf{PASS} \\
+  \textbf{TC-05} & FR-09, FR-10, FR-13 & Black-Box / Integration & Create script linked to an \texttt{\textcolor{emerald}{IDEA}} & Idea exists with \texttt{\textcolor{emerald}{status = "IDEA"}} & \texttt{\textcolor{emerald}{contentIdeaId}}, \texttt{\textcolor{emerald}{videoTitle: "Fall Asleep Faster"}}, \texttt{\textcolor{emerald}{content}}, \texttt{\textcolor{emerald}{visualInstructions}}, \texttt{\textcolor{emerald}{wpmAssumption: 120}} & HTTP 201; Script saved linked to Idea; Idea transitions to \texttt{\textcolor{emerald}{SCRIPTED}} & Returned HTTP 201; \texttt{\textcolor{emerald}{wordCount: 11}}; \texttt{\textcolor{emerald}{ideaStatus === "SCRIPTED"}} & \textbf{PASS} \\
+  \textbf{TC-06} & FR-11, FR-12 & Black-Box / Unit \& Component & Word count and WPM duration boundary check & Script editor open / service available & \texttt{\textcolor{emerald}{content}} with \texttt{\textcolor{emerald}{140}} words at \texttt{\textcolor{emerald}{140}} WPM; boundary \texttt{\textcolor{emerald}{content = ""}} & \texttt{\textcolor{emerald}{140}} words -> \texttt{\textcolor{emerald}{60s}} (\texttt{\textcolor{emerald}{01:00}}); \texttt{\textcolor{emerald}{0}} words -> \texttt{\textcolor{emerald}{0s}} (\texttt{\textcolor{emerald}{00:00}}) & \texttt{\textcolor{emerald}{140}} words returned \texttt{\textcolor{emerald}{60s}} (\texttt{\textcolor{emerald}{01:00}}); \texttt{\textcolor{emerald}{""}} returned \texttt{\textcolor{emerald}{0s}} (\texttt{\textcolor{emerald}{00:00}}); RTL live update verified (\texttt{\textcolor{emerald}{metrics-and-validators.\allowbreak{}test.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{ui-components.\allowbreak{}test.\allowbreak{}tsx}}) & \textbf{PASS} \\
+  \textbf{TC-07} & FR-14, FR-15 & Black-Box / Integration & Schedule one video on 3 platforms & Idea exists & \texttt{\textcolor{emerald}{platforms: ["YouTube Shorts", "Instagram Reels", "TikTok"]}}, \texttt{\textcolor{emerald}{scheduledAt: future ISO date}} & HTTP 201; \textbf{3 distinct} \texttt{\textcolor{emerald}{Publication}} DB rows created with \texttt{\textcolor{emerald}{status = "SCHEDULED"}} & Returned HTTP 201 with 3 separate \texttt{\textcolor{emerald}{Publication}} records (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-08} & FR-17 & Black-Box / Integration & Reject publication with invalid/empty platform list or invalid date & Idea exists & \texttt{\textcolor{emerald}{platforms: []}}, \texttt{\textcolor{emerald}{scheduledAt: "invalid-date"}} & HTTP 400 validation error; 0 rows inserted & Returned HTTP 400 validation error (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-09} & FR-16, FR-18 & Black-Box / Integration & Mark scheduled publication as \texttt{\textcolor{emerald}{PUBLISHED}} with URL & Scheduled publication exists; Idea in \texttt{\textcolor{emerald}{READY\_FOR\_PUBLISHING}} & \texttt{\textcolor{emerald}{status: "PUBLISHED"}}, \texttt{\textcolor{emerald}{publishedAt: now}}, \texttt{\textcolor{emerald}{publishedUrl: "https:/\allowbreak{}/\allowbreak{}youtube.\allowbreak{}com/\allowbreak{}shorts/\allowbreak{}abc123"}} & HTTP 200; Publication becomes \texttt{\textcolor{emerald}{PUBLISHED}}, stores \texttt{\textcolor{emerald}{publishedUrl}} \& \texttt{\textcolor{emerald}{publishedAt}}; Idea advances to \texttt{\textcolor{emerald}{PUBLISHED}} & Returned HTTP 200; \texttt{\textcolor{emerald}{status: "PUBLISHED"}}, \texttt{\textcolor{emerald}{ideaStatus: "PUBLISHED"}} (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-10} & FR-18 & Black-Box / Integration & Reject malformed \texttt{\textcolor{emerald}{publishedUrl}} when marking published & Scheduled publication exists & \texttt{\textcolor{emerald}{status: "PUBLISHED"}}, \texttt{\textcolor{emerald}{publishedUrl: "not-a-valid-url"}} & HTTP 400 validation error; status remains \texttt{\textcolor{emerald}{SCHEDULED}} & Returned HTTP 400; status stayed \texttt{\textcolor{emerald}{SCHEDULED}} (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-11} & FR-19, FR-20 & Black-Box / Unit \& Integration & Record manual performance metrics \& verify formula & Published publication exists & \texttt{\textcolor{emerald}{views: 1000}}, \texttt{\textcolor{emerald}{likes: 80}}, \texttt{\textcolor{emerald}{comments: 15}}, \texttt{\textcolor{emerald}{shares: 5}} & Saved with \texttt{\textcolor{emerald}{engagementRate = 10.\allowbreak{}0}} (\texttt{\textcolor{emerald}{((80+15+5)/\allowbreak{}1000)*100}}) & Returned HTTP 201 with \texttt{\textcolor{emerald}{engagementRate: 10}} (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{metrics-and-validators.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-12} & FR-19 & Black-Box / Integration & Reject negative metric inputs & Published publication exists & \texttt{\textcolor{emerald}{views: -10}}, \texttt{\textcolor{emerald}{likes: 5}}, \texttt{\textcolor{emerald}{comments: 0}}, \texttt{\textcolor{emerald}{shares: 0}} & HTTP 400 validation error; metric rejected & Returned HTTP 400 (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{metrics-and-validators.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-13} & FR-21, FR-22 & Black-Box / Integration & Filter analytics by platform and date range \& rank top videos & Metrics exist across platforms \& dates & \texttt{\textcolor{emerald}{platform: "YouTube Shorts"}}, \texttt{\textcolor{emerald}{from: today}}, \texttt{\textcolor{emerald}{to: today}} & Returns filtered aggregates, platform comparison data, and top videos & Returned \texttt{\textcolor{emerald}{totalViews: 1000}}, \texttt{\textcolor{emerald}{topVideos}} length \texttt{\textcolor{emerald}{1}} (\texttt{\textcolor{emerald}{YouTube Shorts}}); invalid range returned HTTP 400 & \textbf{PASS} \\
+  \textbf{TC-14} & FR-23 & Black-Box / E2E & End-to-end creator workflow from Idea to Analytics & Clean \texttt{\textcolor{emerald}{e2e.\allowbreak{}db}} & Create Idea -> Script -> Ready -> Schedule 2 platforms -> Dashboard reminders -> Mark Published -> Log Metrics -> Dashboard & All 4 modules and Dashboard counts update accurately in browser & Playwright Chromium test passed (\texttt{\textcolor{emerald}{1 passed (2.\allowbreak{}0m)}}) with 0 page errors (\texttt{\textcolor{emerald}{wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}}) & \textbf{PASS} \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{2. White-Box Test Cases (Internal Branches, State Machine, Observer \& Error Paths)}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.030\textwidth}>{\raggedright\arraybackslash}p{0.040\textwidth}>{\raggedright\arraybackslash}p{0.077\textwidth}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.143\textwidth}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.153\textwidth}>{\raggedright\arraybackslash}p{0.027\textwidth}@{}}
+  \toprule
+  \textbf{Test ID} & \textbf{Req ID} & \textbf{Level / Type} & \textbf{Description} & \textbf{Preconditions} & \textbf{Input / Branch Exercised} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Test ID} & \textbf{Req ID} & \textbf{Level / Type} & \textbf{Description} & \textbf{Preconditions} & \textbf{Input / Branch Exercised} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{9}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{TC-15} & FR-07, FR-08 & White-Box / Unit & Valid linear transitions through all 4 State classes & \texttt{\textcolor{emerald}{ContentStateContext}} initialized at \texttt{\textcolor{emerald}{IDEA}} & \texttt{\textcolor{emerald}{IDEA -> SCRIPTED -> READY\_FOR\_PUBLISHING -> PUBLISHED}} & Each concrete State succeeds and updates context status & All 4 concrete State classes transitioned sequentially (\texttt{\textcolor{emerald}{state-pattern.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-16} & FR-08 & White-Box / Unit & Reject invalid forward skip (\texttt{\textcolor{emerald}{IDEA -> PUBLISHED}}) & \texttt{\textcolor{emerald}{ContentStateContext("IDEA")}} & \texttt{\textcolor{emerald}{transitionTo("PUBLISHED")}} & Throws \texttt{\textcolor{emerald}{InvalidStateTransitionError}}; status remains \texttt{\textcolor{emerald}{IDEA}} & Threw \texttt{\textcolor{emerald}{InvalidStateTransitionError}}; status stayed \texttt{\textcolor{emerald}{IDEA}} (\texttt{\textcolor{emerald}{state-pattern.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-17} & FR-08 & White-Box / Unit & Reject backward transition (\texttt{\textcolor{emerald}{PUBLISHED -> SCRIPTED}}) & \texttt{\textcolor{emerald}{ContentStateContext("PUBLISHED")}} & \texttt{\textcolor{emerald}{transitionTo("SCRIPTED")}} & Throws \texttt{\textcolor{emerald}{InvalidStateTransitionError}}; status remains \texttt{\textcolor{emerald}{PUBLISHED}} & Threw \texttt{\textcolor{emerald}{InvalidStateTransitionError}}; status stayed \texttt{\textcolor{emerald}{PUBLISHED}} (\texttt{\textcolor{emerald}{state-pattern.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-18} & FR-08 & White-Box / Integration & Controller returns HTTP 400 on invalid transition API call & Idea in \texttt{\textcolor{emerald}{IDEA}} state & \texttt{\textcolor{emerald}{PATCH /\allowbreak{}api/\allowbreak{}ideas/\allowbreak{}[id]/\allowbreak{}transition}} with \texttt{\textcolor{emerald}{\{ targetStatus: "PUBLISHED" \}}} & HTTP 400 with descriptive JSON error; DB status unchanged & Returned HTTP 400; DB remained \texttt{\textcolor{emerald}{IDEA}} (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-19} & FR-20 & White-Box / Unit & Division-by-zero branch in \texttt{\textcolor{emerald}{calculateEngagementRate}} & Analytics calculation helper & \texttt{\textcolor{emerald}{views = 0, likes = 5, comments = 2, shares = 1}} & Zero-view guard branch triggers; returns \texttt{\textcolor{emerald}{0}} (never \texttt{\textcolor{emerald}{NaN}}/\texttt{\textcolor{emerald}{Infinity}}) & Returned \texttt{\textcolor{emerald}{0}} (\texttt{\textcolor{emerald}{metrics-and-validators.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-20} & FR-12 & White-Box / Unit & WPM duration calculation branches (whitespace, non-positive WPM) & Script metrics helper & \texttt{\textcolor{emerald}{"  hello   world \textbackslash{}n wellvium  "}}, \texttt{\textcolor{emerald}{wpm = 0}} & Trims extra whitespace (\texttt{\textcolor{emerald}{3}} words); throws \texttt{\textcolor{emerald}{ValidationError}} on \texttt{\textcolor{emerald}{wpm <= 0}} & Returned \texttt{\textcolor{emerald}{3}} words; threw \texttt{\textcolor{emerald}{ValidationError}} for \texttt{\textcolor{emerald}{wpm = 0}} and \texttt{\textcolor{emerald}{-100}} (\texttt{\textcolor{emerald}{metrics-and-validators.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-21} & FR-24 & White-Box / Unit & Observer Subject subscribes, notifies, and unsubscribes observers & \texttt{\textcolor{emerald}{ContentEventSubject}} with spy observers & Emit \texttt{\textcolor{emerald}{STATUS\_CHANGED}} -> unsubscribe \texttt{\textcolor{emerald}{observerA}} -> emit \texttt{\textcolor{emerald}{PUBLICATION\_PUBLISHED}} & \texttt{\textcolor{emerald}{observerA}} receives 1st event only; \texttt{\textcolor{emerald}{observerB}} receives both & \texttt{\textcolor{emerald}{observerA}} received 1 event, \texttt{\textcolor{emerald}{observerB}} received 2 events (\texttt{\textcolor{emerald}{observer-pattern.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-22} & FR-25 & White-Box / Integration & Observer deadline notification \& duplicate prevention & Scheduled publications due within 12h & Call \texttt{\textcolor{emerald}{dashboardController.\allowbreak{}summary()}} twice consecutively & 1st call creates reminders with \texttt{\textcolor{emerald}{dedupeKey}}; 2nd call creates 0 duplicates & 1st \& 2nd calls both yielded exact count \texttt{\textcolor{emerald}{3}} (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}} + E2E Dashboard reload check) & \textbf{PASS} \\
+  \textbf{TC-23} & NFR-05 & White-Box / Integration & Foreign-key \& unique constraint enforcement in SQLite & Clean test DB & Create Script with nonexistent \texttt{\textcolor{emerald}{contentIdeaId = 9999}}; duplicate \texttt{\textcolor{emerald}{(contentIdeaId, platform)}} Publication & Rejects invalid FK (404) and duplicate platform record (409) & Returned HTTP 404 on invalid FK and HTTP 409 on duplicate platform (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-24} & NFR-03 & White-Box / Integration & Delete non-existent idea / malformed JSON body error path & Clean test DB & \texttt{\textcolor{emerald}{DELETE /\allowbreak{}api/\allowbreak{}ideas/\allowbreak{}99999}} and \texttt{\textcolor{emerald}{POST /\allowbreak{}api/\allowbreak{}ideas}} with \texttt{\textcolor{emerald}{"\{bad-json"}} & Returns HTTP 404 / HTTP 400 cleanly without unhandled server exception & Returned HTTP 404 and HTTP 400 cleanly (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{3. Factory Method, Mocked Dependency Isolation \& Module 5 (TDD) Test Cases}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.029\textwidth}>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.148\textwidth}>{\raggedright\arraybackslash}p{0.148\textwidth}>{\raggedright\arraybackslash}p{0.148\textwidth}>{\raggedright\arraybackslash}p{0.148\textwidth}>{\raggedright\arraybackslash}p{0.148\textwidth}>{\raggedright\arraybackslash}p{0.026\textwidth}@{}}
+  \toprule
+  \textbf{Test ID} & \textbf{Req ID} & \textbf{Level / Type} & \textbf{Description} & \textbf{Preconditions} & \textbf{Input / Mock Setup} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Test ID} & \textbf{Req ID} & \textbf{Level / Type} & \textbf{Description} & \textbf{Preconditions} & \textbf{Input / Mock Setup} & \textbf{Expected Output} & \textbf{Actual Output} & \textbf{Status} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{9}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{TC-25} & FR-24, FR-29 & White-Box / Unit (TDD) & Factory Method creates typed notification payloads for all 4 event types & \texttt{\textcolor{emerald}{NotificationFactory}} available & \texttt{\textcolor{emerald}{STATUS\_CHANGED}}, \texttt{\textcolor{emerald}{PUBLICATION\_PUBLISHED}}, \texttt{\textcolor{emerald}{DEADLINE\_APPROACHING}}, \texttt{\textcolor{emerald}{GOAL\_ACHIEVED}} events & Returns concrete creator payload with accurate \texttt{\textcolor{emerald}{title}}, \texttt{\textcolor{emerald}{message}}, and \texttt{\textcolor{emerald}{dedupeKey}} where required & All 4 concrete creators returned accurate payloads \& \texttt{\textcolor{emerald}{dedupeKey}}s (\texttt{\textcolor{emerald}{notification-factory.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-26} & FR-24 & White-Box / Unit (TDD) & Factory rejects unsupported event type cleanly & \texttt{\textcolor{emerald}{NotificationFactory}} available & \texttt{\textcolor{emerald}{\{ type: "UNKNOWN\_EVENT" \}}} & Throws \texttt{\textcolor{emerald}{ValidationError}} describing unsupported event type & Threw \texttt{\textcolor{emerald}{ValidationError}} (\texttt{\textcolor{emerald}{notification-factory.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-27} & NFR-02, NFR-03 & White-Box / Unit (Mocked DB) & Service unit tests isolate SQLite/Prisma via \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} & Mocked \texttt{\textcolor{emerald}{contentIdeaModel}}, \texttt{\textcolor{emerald}{publicationModel}}, \texttt{\textcolor{emerald}{goalModel}}, and \texttt{\textcolor{emerald}{contentEventSubject}} & Exercise \texttt{\textcolor{emerald}{ideaService}}, \texttt{\textcolor{emerald}{publishingService}}, and \texttt{\textcolor{emerald}{goalService}} without SQLite & Services call models/observers with expected args and handle \texttt{\textcolor{emerald}{NotFoundError}} / \texttt{\textcolor{emerald}{ConflictError}} cleanly & All 3 mocked service tests passed in \texttt{\textcolor{emerald}{11ms}} without DB access (\texttt{\textcolor{emerald}{services-mocked.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-28} & FR-26, FR-27 & Black-Box / Unit (TDD) & Create Publishing Goal and compute progress from matching \texttt{\textcolor{emerald}{PUBLISHED}} records & Mocked DB with 2 \texttt{\textcolor{emerald}{PUBLISHED}} records in period & \texttt{\textcolor{emerald}{targetCount: 4}}, \texttt{\textcolor{emerald}{category: "Sleep \& Recovery"}}, \texttt{\textcolor{emerald}{platform: "ALL"}} & \texttt{\textcolor{emerald}{currentCount = 2}}, \texttt{\textcolor{emerald}{progressPercentage = 50}}, \texttt{\textcolor{emerald}{isAchieved = false}}; \texttt{\textcolor{emerald}{targetCount <= 0}} rejected & Returned \texttt{\textcolor{emerald}{50\%}} progress, \texttt{\textcolor{emerald}{isAchieved: false}}, and rejected \texttt{\textcolor{emerald}{targetCount: 0}} \& inverted dates (\texttt{\textcolor{emerald}{goal-service-tdd.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-29} & FR-28, FR-29 & Black-Box / Integration & Compute 5-pillar balance and trigger deduplicated \texttt{\textcolor{emerald}{GOAL\_ACHIEVED}} notification & Goal with \texttt{\textcolor{emerald}{targetCount: 1}} and 1 matching \texttt{\textcolor{emerald}{PUBLISHED}} record & Evaluate goals via \texttt{\textcolor{emerald}{GET /\allowbreak{}api/\allowbreak{}goals}} twice & \texttt{\textcolor{emerald}{isAchieved = true}} (\texttt{\textcolor{emerald}{100\%}}), pillar balance shows all 5 categories, and \texttt{\textcolor{emerald}{GOAL\_ACHIEVED}} notification created once & Returned \texttt{\textcolor{emerald}{100\%}} achievement, 5 pillar rows, and exactly 1 \texttt{\textcolor{emerald}{GOAL\_ACHIEVED}} notification (\texttt{\textcolor{emerald}{api-and-db.\allowbreak{}test.\allowbreak{}ts}}) & \textbf{PASS} \\
+  \textbf{TC-30} & FR-26..FR-29 & Black-Box / E2E & Create, track, and delete a Publishing Goal in browser & Clean \texttt{\textcolor{emerald}{e2e.\allowbreak{}db}} & Navigate to \texttt{\textcolor{emerald}{/\allowbreak{}goals}}, create goal, verify progress \& pillar balance, confirm delete & Goal card renders progress bar, pillar table updates, and delete removes goal & Verified live card (\texttt{\textcolor{emerald}{1 /\allowbreak{} 1 published videos}}, \texttt{\textcolor{emerald}{Achieved}}), 5-pillar balance table, and confirmed delete in Chromium (\texttt{\textcolor{emerald}{wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}}) & \textbf{PASS} \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\WellSection{Appendix B: Software Quality Assurance Plan, Defect Log \& RTM}
+
+\textbf{Version:} 1.0 \textbf{Date:} 2026-12-04
+
+\WellSubsection{1. Quality Objectives}
+
+\begin{enumerate}
+  \item \textbf{Functional Correctness:} 100\% pass rate on all planned unit, integration, component, and Playwright E2E tests before project sign-off.
+  \item \textbf{Architectural Compliance:} Zero MVC layer violations (no Prisma calls in React Views; no raw business logic in Route Handlers).
+  \item \textbf{Pattern Integrity:} Genuine implementation of State and Observer patterns with full branch test coverage on state transitions and notification deduplication.
+  \item \textbf{Zero Critical Defects:} All severity \texttt{\textcolor{emerald}{Critical}} and \texttt{\textcolor{emerald}{High}} defects resolved and regression-tested prior to final completion.
+  \item \textbf{Traceability:} Full 1-to-1 or 1-to-many traceability from every Requirement (\texttt{\textcolor{emerald}{FR-*}}, \texttt{\textcolor{emerald}{NFR-*}}) -> Design Component -> Implementation File -> Test Case (\texttt{\textcolor{emerald}{TC-*}}).
+\end{enumerate}
+
+\WellSubsection{2. Coding Standards}
+
+\begin{itemize}
+  \item \textbf{Language \& Strictness:} TypeScript with \texttt{\textcolor{emerald}{"strict": true}} in \texttt{\textcolor{emerald}{tsconfig.\allowbreak{}json}}; zero untracked \texttt{\textcolor{emerald}{any}} types in services, models, controllers, or pattern modules.
+  \item \textbf{Linting:} ESLint (\texttt{\textcolor{emerald}{next/\allowbreak{}core-web-vitals}} + TypeScript rules) passing with zero errors.
+  \item \textbf{Naming Conventions:}
+  \item Classes, Interfaces, React Components, Types: \texttt{\textcolor{emerald}{PascalCase}} (\texttt{\textcolor{emerald}{ContentStateContext}}, \texttt{\textcolor{emerald}{IdeaTable.\allowbreak{}tsx}})
+  \item Functions, Hooks, Services, Variables: \texttt{\textcolor{emerald}{camelCase}} (\texttt{\textcolor{emerald}{calculateEngagementRate}}, \texttt{\textcolor{emerald}{useIdeas}})
+  \item Enums / Constants: \texttt{\textcolor{emerald}{UPPER\_SNAKE\_CASE}} (\texttt{\textcolor{emerald}{READY\_FOR\_PUBLISHING}}, \texttt{\textcolor{emerald}{WELLVIUM\_CATEGORIES}})
+  \item \textbf{Modularity:} Small, single-purpose service functions; shared validation helpers rather than duplicated checks; explicit error types (\texttt{\textcolor{emerald}{InvalidStateTransitionError}}, \texttt{\textcolor{emerald}{ValidationError}}, \texttt{\textcolor{emerald}{NotFoundError}}).
+\end{itemize}
+
+\WellSubsection{3. Code Review Checklist (Applied at Each Module Milestone)}
+
+\begin{itemize}
+  \item [ ] Does the change stay strictly within the 4-module scope (no unapproved features)?
+  \item [ ] Are MVC boundaries respected (View -> Controller -> Service/Pattern -> Model)?
+  \item [ ] Are all inputs validated on the server before calling Prisma?
+  \item [ ] Are State transitions routed strictly through \texttt{\textcolor{emerald}{ContentStateContext}}?
+  \item [ ] Are notifications emitted through \texttt{\textcolor{emerald}{ContentEventSubject}} rather than hardcoded inside unrelated logic?
+  \item [ ] Are edge cases handled (empty strings, negative metrics, zero views, invalid URLs, missing IDs)?
+  \item [ ] Do all new/updated unit, integration, and lint checks pass?
+\end{itemize}
+
+\WellSubsection{4. Defect Management \& Regression Testing Policy}
+
+\begin{itemize}
+  \item \textbf{Discovery \& Logging:} Every defect discovered during implementation, testing, or manual walkthrough is logged in the Defect Log below with a unique ID (\texttt{\textcolor{emerald}{DEF-01}}, \texttt{\textcolor{emerald}{DEF-02}}, ...), severity (\texttt{\textcolor{emerald}{Critical}}, \texttt{\textcolor{emerald}{High}}, \texttt{\textcolor{emerald}{Medium}}, \texttt{\textcolor{emerald}{Low}}), discovery date, root cause, and fix summary.
+  \item \textbf{Regression Policy:} Whenever a defect is fixed, a targeted automated test (or updated test case) is executed \textbf{plus} the full Vitest suite to ensure no regressions were introduced.
+  \item \textbf{Honesty Rule:} No fabricated defect entries, fake test outputs, or unverified coverage numbers may be recorded.
+\end{itemize}
+
+\WellSubsubsection{Defect Log}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.052\textwidth}>{\raggedright\arraybackslash}p{0.239\textwidth}>{\raggedright\arraybackslash}p{0.042\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.042\textwidth}>{\raggedright\arraybackslash}p{0.239\textwidth}>{\raggedright\arraybackslash}p{0.239\textwidth}@{}}
+  \toprule
+  \textbf{Defect ID} & \textbf{Description} & \textbf{Severity} & \textbf{Date Discovered} & \textbf{Status} & \textbf{Resolution} & \textbf{Regression Test Ref} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Defect ID} & \textbf{Description} & \textbf{Severity} & \textbf{Date Discovered} & \textbf{Status} & \textbf{Resolution} & \textbf{Regression Test Ref} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{7}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{DEF-01} & \texttt{\textcolor{emerald}{ScheduleModal}} \texttt{\textcolor{emerald}{useEffect}} reset selected platforms asynchronously after modal render, causing rapid multi-platform selection to revert to single default platform. & High & 2026-12-04 & Resolved & Refactored \texttt{\textcolor{emerald}{ScheduleModal}} to mount conditionally in \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}publishing/\allowbreak{}page.\allowbreak{}tsx}} with synchronous initial state and explicit \texttt{\textcolor{emerald}{htmlFor}}/\texttt{\textcolor{emerald}{id}} checkbox bindings. & Playwright E2E \texttt{\textcolor{emerald}{TC-14}} (\texttt{\textcolor{emerald}{tests/\allowbreak{}e2e/\allowbreak{}wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}}) \\
+  \textbf{DEF-02} & \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}layout.\allowbreak{}tsx}} used \texttt{\textcolor{emerald}{next/\allowbreak{}font/\allowbreak{}google}} (\texttt{\textcolor{emerald}{Inter}}), causing \texttt{\textcolor{emerald}{next build}} to fail in offline environments without Google Fonts access. & Medium & 2026-12-04 & Resolved & Replaced \texttt{\textcolor{emerald}{next/\allowbreak{}font/\allowbreak{}google}} with system \texttt{\textcolor{emerald}{font-sans}} in \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}layout.\allowbreak{}tsx}} so local builds run 100\% offline. & \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run build}} + \texttt{\textcolor{emerald}{tests/\allowbreak{}e2e/\allowbreak{}wellvium-workflow.\allowbreak{}spec.\allowbreak{}ts}} \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{5. Quality Metrics (Measured After Execution)}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.428\textwidth}>{\raggedright\arraybackslash}p{0.074\textwidth}>{\raggedright\arraybackslash}p{0.428\textwidth}@{}}
+  \toprule
+  \textbf{Metric} & \textbf{Target} & \textbf{Actual (Measured in Phase 4)} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Metric} & \textbf{Target} & \textbf{Actual (Measured in Phase 4)} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Automated Test Pass Rate (Vitest + Playwright) & 100\% & \textbf{100\%} (24/24 Vitest + 1/1 Playwright E2E) \\
+  Statement / Branch Coverage on \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}}} \& \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}}} & >= 85\% & \textbf{89.39\% Stmts} on \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}}}, \textbf{100\% Stmts / 100\% Branch} on \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}factory/\allowbreak{}}}, \textbf{100\% Stmts / 95.83\% Branch} on \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}state/\allowbreak{}}} (\texttt{\textcolor{emerald}{86.\allowbreak{}45\%}} overall across \texttt{\textcolor{emerald}{controllers}}, \texttt{\textcolor{emerald}{models}}, \texttt{\textcolor{emerald}{patterns}}, \texttt{\textcolor{emerald}{services}}) \\
+  TypeScript (\texttt{\textcolor{emerald}{tsc --noEmit}}) \& ESLint Errors & 0 errors & \textbf{0 errors, 0 warnings} \\
+  Open \texttt{\textcolor{emerald}{Critical}} / \texttt{\textcolor{emerald}{High}} Defects & 0 open & \textbf{0 open} (\texttt{\textcolor{emerald}{DEF-01}} \& \texttt{\textcolor{emerald}{DEF-02}} resolved) \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{6. Requirements Traceability Matrix (RTM)}
+
+\textit{(Verified against exact implemented files and executed test cases.)}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.087\textwidth}>{\raggedright\arraybackslash}p{0.222\textwidth}>{\raggedright\arraybackslash}p{0.178\textwidth}>{\raggedright\arraybackslash}p{0.222\textwidth}>{\raggedright\arraybackslash}p{0.222\textwidth}@{}}
+  \toprule
+  \textbf{Req ID} & \textbf{Requirement Summary} & \textbf{Design Component} & \textbf{Implemented File(s)} & \textbf{Test Case ID(s)} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Req ID} & \textbf{Requirement Summary} & \textbf{Design Component} & \textbf{Implemented File(s)} & \textbf{Test Case ID(s)} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{FR-01} & Create ContentIdea with defaults & Idea Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}contentIdeaModel.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}ideaService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}ideas/\allowbreak{}route.\allowbreak{}ts}} & TC-01, TC-02, TC-14 \\
+  \textbf{FR-02} & Restrict 5 Wellvium categories & Domain Constants \& Validator & \texttt{\textcolor{emerald}{src/\allowbreak{}lib/\allowbreak{}constants.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}validators.\allowbreak{}ts}} & TC-01, TC-02 \\
+  \textbf{FR-03} & Restrict Priority (\texttt{\textcolor{emerald}{LOW/\allowbreak{}MEDIUM/\allowbreak{}HIGH}}) & Domain Constants \& Validator & \texttt{\textcolor{emerald}{src/\allowbreak{}lib/\allowbreak{}constants.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}validators.\allowbreak{}ts}} & TC-01 \\
+  \textbf{FR-04} & Edit existing ContentIdea & Idea Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}ideaService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}ideas/\allowbreak{}[id]/\allowbreak{}route.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}ideas/\allowbreak{}IdeaFormModal.\allowbreak{}tsx}} & TC-03 \\
+  \textbf{FR-05} & Delete idea with confirmation & Idea Module + UI Confirm Modal & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}ideaService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}ideas/\allowbreak{}DeleteConfirmModal.\allowbreak{}tsx}} & TC-03 \\
+  \textbf{FR-06} & Search by title, filter category \& status & Idea Query Service \& View & \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}contentIdeaModel.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}ideas/\allowbreak{}page.\allowbreak{}tsx}} & TC-04 \\
+  \textbf{FR-07} & 4-state content production lifecycle & State Pattern & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}state/\allowbreak{}*}} & TC-15, TC-18 \\
+  \textbf{FR-08} & Enforce valid transitions, reject invalid & State Pattern (\texttt{\textcolor{emerald}{ContentStateContext}}) & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}state/\allowbreak{}ContentStateContext.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}ideas/\allowbreak{}[id]/\allowbreak{}transition/\allowbreak{}route.\allowbreak{}ts}} & TC-15, TC-16, TC-17, TC-18 \\
+  \textbf{FR-09} & Create 1-to-1 Script for ContentIdea & Script Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}scriptModel.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}scriptService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}scripts/\allowbreak{}route.\allowbreak{}ts}} & TC-05, TC-14 \\
+  \textbf{FR-10} & Retrieve \& edit existing scripts & Script Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}scriptService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}scripts/\allowbreak{}[id]/\allowbreak{}route.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}scripts/\allowbreak{}ScriptWorkspace.\allowbreak{}tsx}} & TC-05 \\
+  \textbf{FR-11} & Calculate \& display word count & Script Metrics Helper & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}scriptMetrics.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}scripts/\allowbreak{}ScriptWorkspace.\allowbreak{}tsx}} & TC-06 \\
+  \textbf{FR-12} & Estimate duration with configurable WPM & Script Metrics Helper & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}scriptMetrics.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}scripts/\allowbreak{}ScriptWorkspace.\allowbreak{}tsx}} & TC-06, TC-20 \\
+  \textbf{FR-13} & Script creation transitions \texttt{\textcolor{emerald}{IDEA -> SCRIPTED}} & ScriptService + State Pattern & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}scriptService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}ideaService.\allowbreak{}ts}} & TC-05 \\
+  \textbf{FR-14} & Schedule across 1+ supported platforms & Publishing Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}publishingService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}publications/\allowbreak{}route.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}publishing/\allowbreak{}ScheduleModal.\allowbreak{}tsx}} & TC-07, TC-08, TC-14 \\
+  \textbf{FR-15} & Store 1 DB row per platform publication & \texttt{\textcolor{emerald}{Publication}} Schema \& Model & \texttt{\textcolor{emerald}{prisma/\allowbreak{}schema.\allowbreak{}prisma}}, \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}publicationModel.\allowbreak{}ts}} & TC-07, TC-23 \\
+  \textbf{FR-16} & View upcoming \& published content & Publishing View & \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}publishing/\allowbreak{}page.\allowbreak{}tsx}} & TC-09, TC-14 \\
+  \textbf{FR-17} & Edit schedules \& validate dates & Publishing Validation \& Controller & \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}validators.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}publications/\allowbreak{}[id]/\allowbreak{}route.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}publishing/\allowbreak{}MarkPublishedModal.\allowbreak{}tsx}} & TC-08 \\
+  \textbf{FR-18} & Mark published with actual date \& URL & PublishingService + State Pattern & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}publishingService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}publishing/\allowbreak{}MarkPublishedModal.\allowbreak{}tsx}} & TC-09, TC-10 \\
+  \textbf{FR-19} & Manually record views/likes/comments/shares & Analytics Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}performanceModel.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}analyticsService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}analytics/\allowbreak{}route.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}analytics/\allowbreak{}MetricsModal.\allowbreak{}tsx}} & TC-11, TC-12, TC-14 \\
+  \textbf{FR-20} & Engagement rate formula + zero-view guard & Analytics Helper & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}analyticsMetrics.\allowbreak{}ts}} & TC-11, TC-19 \\
+  \textbf{FR-21} & Platform comparison charts, top videos \& manual badge & Analytics View (Recharts) & \texttt{\textcolor{emerald}{src/\allowbreak{}components/\allowbreak{}analytics/\allowbreak{}PlatformCharts.\allowbreak{}tsx}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}analytics/\allowbreak{}page.\allowbreak{}tsx}} & TC-13, TC-14 \\
+  \textbf{FR-22} & Filter analytics by platform \& date range & Analytics Service \& View & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}analyticsService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}analytics/\allowbreak{}page.\allowbreak{}tsx}} & TC-13 \\
+  \textbf{FR-23} & Executive Dashboard summary \& widgets & Dashboard Service \& View & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}dashboardService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}dashboard/\allowbreak{}page.\allowbreak{}tsx}} & TC-14 \\
+  \textbf{FR-24} & Observer notifications on status changes & Observer Pattern & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}observer/\allowbreak{}*}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}ideaService.\allowbreak{}ts}} & TC-21 \\
+  \textbf{FR-25} & Observer deadline reminders without duplicates & Observer Pattern + \texttt{\textcolor{emerald}{dedupeKey}} & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}observer/\allowbreak{}InAppNotificationObserver.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}dashboardService.\allowbreak{}ts}} & TC-22 \\
+  \textbf{FR-26} & Create, edit \& delete publishing goals & Goal Module (MVC) & \texttt{\textcolor{emerald}{src/\allowbreak{}models/\allowbreak{}goalModel.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}goalService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}goals/\allowbreak{}route.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}goals/\allowbreak{}page.\allowbreak{}tsx}} & TC-28, TC-30 \\
+  \textbf{FR-27} & Compute goal progress from published records & Goal Service & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}goalService.\allowbreak{}ts}} & TC-27, TC-28, TC-29 \\
+  \textbf{FR-28} & Display 5-pillar balance breakdown & Goal Service \& View & \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}goalService.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}goals/\allowbreak{}page.\allowbreak{}tsx}} & TC-29, TC-30 \\
+  \textbf{FR-29} & Emit deduplicated \texttt{\textcolor{emerald}{GOAL\_ACHIEVED}} notifications & Observer + Factory Method & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}factory/\allowbreak{}*}}, \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}observer/\allowbreak{}InAppNotificationObserver.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{src/\allowbreak{}services/\allowbreak{}goalService.\allowbreak{}ts}} & TC-25, TC-26, TC-29 \\
+  \textbf{NFR-01..NFR-07} & Usability, MVC, Reliability, Perf, Integrity, Validation, Portability & Cross-cutting Architecture \& Schema & \texttt{\textcolor{emerald}{src/\allowbreak{}**}}, \texttt{\textcolor{emerald}{prisma/\allowbreak{}schema.\allowbreak{}prisma}}, \texttt{\textcolor{emerald}{docs/\allowbreak{}**}} & TC-02, TC-08, TC-10, TC-12, TC-14, TC-19, TC-23, TC-24, TC-27 \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\WellSection{Appendix C: Submission Screenshot Evidence Placeholders}
+Replace the commented \texttt{\textbackslash{}includegraphics} directives inside each placeholder box below with your captured verification screenshots prior to final PDF export.
+
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.96\textwidth}{%
+  \vspace{0.6em}\centering
+  \textbf{\textcolor{emerald}{[ INSERT SCREENSHOT HERE: GitHub Pull Requests, Merge Conflict Resolution \& Green CI ]}}\\[0.35em]
+  {\small Capture: (1) Rejected/revised PR feedback, (2) Merged feature PR with resolved README.md conflict, (3) Passing GitHub Actions CI run.}\\[0.25em]
+  {\footnotesize\texttt{\textcolor{muted}{Recommended source folder: evidence/\allowbreak{}03-implementation/\allowbreak{}git-github/\allowbreak{}}}}\\[0.4em]
+  % \includegraphics[width=0.9\textwidth]{../evidence/03-implementation/git-github/...}
+  \vspace{0.5em}
+}}
+\vspace{0.8em}
+
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.96\textwidth}{%
+  \vspace{0.6em}\centering
+  \textbf{\textcolor{emerald}{[ INSERT SCREENSHOT HERE: Vitest TDD Coverage \& Playwright E2E Verification ]}}\\[0.35em]
+  {\small Capture: Terminal output of \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:coverage}} (24/24 passed, 86.45\% Stmts) and \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:e2e}} (Chromium passed).}\\[0.25em]
+  {\footnotesize\texttt{\textcolor{muted}{Recommended source folder: evidence/\allowbreak{}04-testing/\allowbreak{}}}}\\[0.4em]
+  % \includegraphics[width=0.9\textwidth]{../evidence/04-testing/...}
+  \vspace{0.5em}
+}}
+\vspace{0.8em}
+
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.96\textwidth}{%
+  \vspace{0.6em}\centering
+  \textbf{\textcolor{emerald}{[ INSERT SCREENSHOT HERE: Final Editorial Studio UI -- Dashboard, Ideas \& Scripts ]}}\\[0.35em]
+  {\small Capture live browser screenshots of Dashboard (/), Content Ideas (/ideas), and Script Editor (/scripts) running on http://localhost:3000.}\\[0.25em]
+  {\footnotesize\texttt{\textcolor{muted}{Recommended source folder: evidence/\allowbreak{}06-final-application/\allowbreak{}}}}\\[0.4em]
+  % \includegraphics[width=0.9\textwidth]{../evidence/06-final-application/...}
+  \vspace{0.5em}
+}}
+\vspace{0.8em}
+
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.96\textwidth}{%
+  \vspace{0.6em}\centering
+  \textbf{\textcolor{emerald}{[ INSERT SCREENSHOT HERE: Final Editorial Studio UI -- Publishing, Analytics \& Goals ]}}\\[0.35em]
+  {\small Capture live browser screenshots of Publishing Schedule (/publishing), Analytics (/analytics), and Content Goals (/goals).}\\[0.25em]
+  {\footnotesize\texttt{\textcolor{muted}{Recommended source folder: evidence/\allowbreak{}06-final-application/\allowbreak{}}}}\\[0.4em]
+  % \includegraphics[width=0.9\textwidth]{../evidence/06-final-application/...}
+  \vspace{0.5em}
+}}
+\vspace{0.8em}
+
+\end{document}
