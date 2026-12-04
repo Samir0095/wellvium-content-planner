@@ -29,6 +29,23 @@ Chronological record of milestones across all Waterfall SDLC phases.
   - Authored Use Case specification (`UC-01`–`UC-10`) with Mermaid Use Case diagram.
 - **Files Created/Affected:** `docs/project-proposal.md`, `docs/srs.md`, `docs/process-model.md`, `docs/use-case.md`, `docs/development-log.md`
 - **Tests Performed:** Requirement completeness review against Master Prompt scope (no code written yet per Waterfall Phase 1 gate).
-- **Git Commit Reference:** Pending Milestone 2 commit.
+- **Git Commit Reference:** `7e04321` — `Add project proposal, SRS, process model, and use cases`
 - **Evidence Filenames:** `evidence/01-requirement-analysis/01-project-proposal.png`, `02-srs-functional-requirements.png`, `03-use-case-diagram.png` (recommended user screenshots).
 - **Pending Issues:** None. Ready for Phase 2 (System Design) upon review.
+
+---
+
+### Milestone 3 — Phase 2: System Design, Test Planning & Design Review
+- **Date:** 2026-12-04
+- **Waterfall Phase:** 2. System Design (Steps 3 & 4)
+- **Work Completed:**
+  - Defined explicit MVC layer architecture for Next.js App Router, component responsibilities, and folder layout.
+  - Designed normalized 5-entity SQLite/Prisma schema with ER, Class, Sequence, and Activity diagrams plus initial UI wireframes.
+  - Designed State Pattern (`ContentState`, 4 concrete states, `ContentStateContext`) and Observer Pattern (`ContentEventSubject`, `InAppNotificationObserver` with `dedupeKey`).
+  - Authored Test Plan, pre-execution Black-Box & White-Box Test Cases (`TC-01`–`TC-24`), and SQA Plan with Requirements Traceability Matrix.
+  - Completed Design Review and resolved the multi-platform publish vs. State lifecycle edge case cleanly before coding.
+- **Files Created/Affected:** `docs/system-design.md`, `docs/design-patterns.md`, `docs/test-plan.md`, `docs/test-cases.md`, `docs/sqa-plan.md`, `docs/development-log.md`
+- **Tests Performed:** Design Review & traceability cross-check (all `test-cases.md` statuses kept `Pending` prior to execution).
+- **Git Commit Reference:** Pending Milestone 3 commit.
+- **Evidence Filenames:** `evidence/02-system-design/04-mvc-architecture.png`, `05-er-diagram.png`, `13-black-box-test-cases.png`, `14-white-box-test-cases.png`, `15-requirements-traceability.png` (recommended user screenshots).
+- **Pending Issues:** None. Ready for Phase 3 (Step 5: Project Setup).
