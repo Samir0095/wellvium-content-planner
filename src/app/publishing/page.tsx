@@ -121,6 +121,7 @@ export default function PublishingPage() {
         <button
           type="button"
           className="btn btn-primary btn-sm sm:btn-md"
+          disabled={loading || ideas.length === 0}
           onClick={() => setScheduleOpen(true)}
         >
           <CalendarPlus className="h-4 w-4" />
@@ -259,13 +260,14 @@ export default function PublishingPage() {
         )}
       </div>
 
-      <ScheduleModal
-        open={scheduleOpen}
-        ideas={ideas}
-        submitting={submitting}
-        onClose={() => setScheduleOpen(false)}
-        onSubmit={handleSchedule}
-      />
+      {scheduleOpen && (
+        <ScheduleModal
+          ideas={ideas}
+          submitting={submitting}
+          onClose={() => setScheduleOpen(false)}
+          onSubmit={handleSchedule}
+        />
+      )}
 
       <MarkPublishedModal
         publication={activePub}

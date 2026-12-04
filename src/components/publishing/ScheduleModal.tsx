@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PLATFORMS, type Platform } from "@/lib/constants";
 import type { ContentIdeaDTO } from "@/types/domain";
 
@@ -12,13 +12,11 @@ function toLocalDateTimeInput(date: Date): string {
 }
 
 export function ScheduleModal({
-  open,
   ideas,
   submitting,
   onClose,
   onSubmit,
 }: {
-  open: boolean;
   ideas: ContentIdeaDTO[];
   submitting: boolean;
   onClose: () => void;
@@ -28,24 +26,14 @@ export function ScheduleModal({
     scheduledAt: string;
   }) => Promise<void>;
 }) {
-  const [contentIdeaId, setContentIdeaId] = useState<number | "">("");
+  const [contentIdeaId, setContentIdeaId] = useState<number | "">(ideas[0]?.id ?? "");
   const [selectedPlatforms, setSelectedPlatforms] = useState<Platform[]>([
     "YouTube Shorts",
   ]);
-  const [scheduledAt, setScheduledAt] = useState("");
+  const [scheduledAt, setScheduledAt] = useState(() =>
+    toLocalDateTimeInput(new Date(Date.now() + 24 * 60 * 60 * 1000))
+  );
   const [validationError, setValidationError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (open) {
-      setContentIdeaId(ideas[0]?.id ?? "");
-      setSelectedPlatforms(["YouTube Shorts"]);
-      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
-      setScheduledAt(toLocalDateTimeInput(tomorrow));
-      setValidationError(null);
-    }
-  }, [open, ideas]);
-
-  if (!open) return null;
 
   const togglePlatform = (platform: Platform) => {
     setSelectedPlatforms((prev) =>
@@ -121,9 +109,11 @@ export function ScheduleModal({
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {PLATFORMS.map((platform) => {
                 const checked = selectedPlatforms.includes(platform);
+                const checkboxId = `platform-checkbox-${platform.replace(/\s+/g, "-").toLowerCase()}`;
                 return (
                   <label
                     key={platform}
+                    htmlFor={checkboxId}
                     className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm ${
                       checked
                         ? "border-teal-600 bg-teal-50 text-teal-900"
@@ -131,6 +121,7 @@ export function ScheduleModal({
                     }`}
                   >
                     <input
+                      id={checkboxId}
                       type="checkbox"
                       className="checkbox checkbox-primary checkbox-sm"
                       checked={checked}
