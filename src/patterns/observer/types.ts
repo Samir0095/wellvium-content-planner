@@ -23,4 +23,11 @@ export type DomainEvent =
       ideaTitle: string;
       platform: Platform;
       scheduledAt: Date;
+    }
+  | {
+      type: "GOAL_ACHIEVED";
+      goalId: number;
+      goalTitle: string;
+      targetCount: number;
+      currentCount: number;
     };
