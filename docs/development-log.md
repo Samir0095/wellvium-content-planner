@@ -123,3 +123,5 @@ Chronological record of milestones across all Waterfall SDLC phases.
 - **Git Commit Reference:** Pending Milestone 8 commit.
 - **Evidence Filenames:** `docs/project-report.md` + `evidence/06-final-application/` screenshots.
 - **Pending Issues:** Push to GitHub remote for PR & CI screenshots.
+
+- Verified GitHub remote push, Pull Request workflow, and Wellvium CI green check.
