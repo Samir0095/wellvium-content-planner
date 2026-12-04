@@ -1,0 +1,34 @@
+> wellvium-content-planner@1.0.0 test:coverage
+> vitest run --coverage
+
+ RUN  v2.1.9 E:/3.2/My/Software Engineering/My Project
+      Coverage enabled with v8
+
+ ✓ tests/integration/api-and-db.test.ts (4 tests) 12173ms
+   ✓ Integration Tests — Controllers, Services, Patterns & SQLite DB > TC-01, TC-02, TC-04, TC-24: creates, validates, searches, filters, and deletes ideas safely 461ms
+   ✓ Integration Tests — Controllers, Services, Patterns & SQLite DB > TC-05, TC-18, TC-23: creates linked script, transitions IDEA -> SCRIPTED, rejects invalid state skip & bad FK 435ms
+   ✓ Integration Tests — Controllers, Services, Patterns & SQLite DB > TC-07, TC-08, TC-09, TC-10, TC-11, TC-12, TC-13, TC-22: full multi-platform publishing, analytics, and Observer deadline dedupe 1884ms
+   ✓ Integration Tests — Controllers, Services, Patterns & SQLite DB > covers idea update/get, script list/get/update, schedule edit, date validation, and notification mark-all-read 1280ms
+ ✓ tests/component/ui-components.test.tsx (4 tests) 1681ms
+   ✓ Component Tests — React Testing Library > validates empty title and submits valid IdeaFormModal input 662ms
+   ✓ Component Tests — React Testing Library > TC-06: updates live word count and WPM estimated duration in ScriptWorkspace 677ms
+ ✓ tests/unit/state-pattern.test.ts (4 tests) 6ms
+ ✓ tests/unit/metrics-and-validators.test.ts (3 tests) 6ms
+ ✓ tests/unit/observer-pattern.test.ts (1 test) 6ms
+
+ Test Files  5 passed (5)
+      Tests  16 passed (16)
+   Duration  40.80s
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    87.6 |    74.26 |   97.63 |    87.6 |                   
+ controllers       |   85.91 |    67.79 |     100 |   85.91 |                   
+ models            |   88.41 |    68.11 |     100 |   88.41 |                   
+ patterns/observer |   68.51 |    84.61 |   77.77 |   68.51 |                   
+ patterns/state    |     100 |    95.83 |     100 |     100 |                   
+ patterns/state/states | 83.01 |   78.57 |   91.66 |   83.01 |                   
+ services          |   90.54 |    79.78 |     100 |   90.54 |                   
+-------------------|---------|----------|---------|---------|-------------------
