@@ -1,0 +1,381 @@
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\sloppy
+
+\definecolor{emerald}{HTML}{0F5C4D}
+\definecolor{darkslate}{HTML}{0E1F1B}
+\definecolor{terracotta}{HTML}{C86D51}
+\definecolor{mintbg}{HTML}{F4F7F5}
+\definecolor{muted}{HTML}{5A6E67}
+\definecolor{bordergray}{HTML}{C9D6D0}
+\definecolor{bodyink}{HTML}{1B2B26}
+\color{bodyink}
+
+\newcommand{\WellSection}[1]{%
+  \vspace{0.7em}%
+  \section*{{\Large\bfseries\color{darkslate}#1}}%
+  \vspace{-0.55em}%
+  \noindent\textcolor{emerald}{\rule{\textwidth}{0.9pt}}\par%
+  \addcontentsline{toc}{section}{#1}%
+}
+\newcommand{\WellSubsection}[1]{%
+  \subsection*{{\normalsize\bfseries\color{emerald}#1}}%
+  \addcontentsline{toc}{subsection}{#1}%
+}
+
+\makeatletter
+\def\ps@wellvium{%
+  \def\@oddhead{\hfill\footnotesize\textcolor{muted}{Wellvium Content Planner \textbar{} CSE 3206 Simple Project Report}}%
+  \def\@evenhead{\@oddhead}%
+  \def\@oddfoot{\footnotesize\textcolor{muted}{Department of CSE, RUET --- 22 Series}\hfill\footnotesize\textcolor{muted}{Page \thepage}}%
+  \def\@evenfoot{\@oddfoot}%
+}
+\makeatother
+\pagestyle{wellvium}
+
+\begin{document}
+
+% Compact Header Banner
+\noindent\colorbox{darkslate}{\parbox{0.97\textwidth}{%
+  \vspace{0.7em}\centering
+  \textcolor{white}{\textbf{RAJSHAHI UNIVERSITY OF ENGINEERING \& TECHNOLOGY (RUET)}}\\[0.2em]
+  \textcolor{mintbg}{\small Department of Computer Science \& Engineering --- CSE 3206 (CO4, PO12)}\\[0.35em]
+  \textcolor{white}{\Large\textbf{Wellvium Content Planner --- Simple Project Report}}
+  \vspace{0.7em}
+}}
+
+\vspace{0.6em}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{@{}p{0.26\textwidth}p{0.69\textwidth}@{}}
+  \toprule
+  \textbf{Submission Details} & \textbf{Information} \\
+  \midrule
+  Student Name \& Roll & \textbf{[Your Full Name]} \textbar{} Roll: \textbf{[22XXXXX]} \textbar{} 22 Series \\
+  Course \& Instructor & CSE 3206 Software Engineering Sessional \textbar{} Submitted to: Course Instructor \\
+  Project \& Repository & Wellvium Content Planner (Next.js, TypeScript, Prisma/SQLite) \textbar{} \texttt{main @ c9af505} \\
+  \bottomrule
+\end{tabular}
+\normalsize
+
+\WellSection{Rubric Compliance Map (20 Marks)}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.370\textwidth}>{\raggedright\arraybackslash}p{0.078\textwidth}>{\raggedright\arraybackslash}p{0.086\textwidth}>{\raggedright\arraybackslash}p{0.396\textwidth}@{}}
+  \toprule
+  \textbf{Marking Criteria} & \textbf{Max Marks} & \textbf{Covered In} & \textbf{Highlights of Evidence} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Marking Criteria} & \textbf{Max Marks} & \textbf{Covered In} & \textbf{Highlights of Evidence} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{1. Use of Sessional Techniques} & 5 & Section 2 & Waterfall SDLC, MVC + ER design, 3 GoF patterns (State, Observer, Factory Method), TDD + \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}}, Selenium-class E2E (Playwright), GitHub Actions CI, Git PR \& conflict workflow \\
+  \textbf{2. New Tool or Technique} & 4 & Section 3 & Choice rationale, honest comparison vs. alternatives (Playwright vs. Selenium; GitHub Actions vs. manual/Jenkins), real integration in repo \\
+  \textbf{3. Self-Directed Learning (Core CO4)} & 5 & Section 4 & Analyzed challenges, chronological learning log, honest evaluation of official docs/tutorials/AI, CO4 reflection essay \\
+  \textbf{4. Product Quality, Demo \& Git Evidence} & 4 & Section 5 & Working 5-module (+ Dashboard) app, \texttt{\textcolor{emerald}{24/\allowbreak{}24}} Vitest (\texttt{\textcolor{emerald}{86.\allowbreak{}45\%}} stmts) + E2E + CI passing, clear commits \& PRs, viva checklist \\
+  \textbf{5. Future Plan \& Presentation} & 2 & Section 6 & Realistic next-skill roadmap grounded in lessons learned; concise, structured presentation \\
+\end{longtable}
+\endgroup
+
+\WellSection{1. Project Overview}
+
+\textbf{Wellvium Content Planner} is a local-first, full-stack web application built for solo content creators to manage the complete video production lifecycle---from initial idea capture and multi-version scripting to conflict-checked publishing schedules, engagement analytics, and strategic goals.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.299\textwidth}>{\raggedright\arraybackslash}p{0.139\textwidth}>{\raggedright\arraybackslash}p{0.492\textwidth}@{}}
+  \toprule
+  \textbf{Module / Area} & \textbf{Primary Route} & \textbf{Key Capabilities} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Module / Area} & \textbf{Primary Route} & \textbf{Key Capabilities} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{Dashboard} & \texttt{\textcolor{emerald}{/\allowbreak{}}} & Lifecycle KPI cards, unread Observer notifications, global search bar, recent pipeline feed \\
+  \textbf{1. Content Ideas} & \texttt{\textcolor{emerald}{/\allowbreak{}ideas}} & Create, edit, tag, search, filter, and advance/archive lifecycle states (\texttt{\textcolor{emerald}{DRAFT}} -> \texttt{\textcolor{emerald}{ARCHIVED}}) \\
+  \textbf{2. Script Studio} & \texttt{\textcolor{emerald}{/\allowbreak{}scripts}} & Sectioned \texttt{\textcolor{emerald}{Hook}}, \texttt{\textcolor{emerald}{Body}}, and \texttt{\textcolor{emerald}{CTA}} authoring with automatic version history snapshots \\
+  \textbf{3. Publishing Calendar} & \texttt{\textcolor{emerald}{/\allowbreak{}publishing}} & Schedule platform release slots with duplicate-slot guards and one-click Mark Published \\
+  \textbf{4. Performance Analytics} & \texttt{\textcolor{emerald}{/\allowbreak{}analytics}} & Log views, likes, comments, and watch time with Recharts area/bar trend visualizations \\
+  \textbf{5. Content Goals} & \texttt{\textcolor{emerald}{/\allowbreak{}goals}} & Create Video Count, View Milestone, and Publish Streak targets via Factory Method \\
+\end{longtable}
+\endgroup
+
+\textbf{Technology Stack:} Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, DaisyUI, Recharts, Zod, Prisma ORM, SQLite, Vitest, React Testing Library, Playwright, Git/GitHub, and GitHub Actions.
+
+\WellSection{2. Use of Sessional Techniques (5 Marks)}
+
+\WellSubsection{2.1 Process Model: Classic Waterfall SDLC}
+
+Because all five functional modules (\texttt{\textcolor{emerald}{FR-01}} to \texttt{\textcolor{emerald}{FR-29}}) and schema constraints were well understood before coding, the project followed a disciplined \textbf{Waterfall SDLC} across five gated phases: Requirements (\texttt{\textcolor{emerald}{srs.\allowbreak{}md}}, \texttt{\textcolor{emerald}{use-case.\allowbreak{}md}}) -> System Design (\texttt{\textcolor{emerald}{system-design.\allowbreak{}md}}, \texttt{\textcolor{emerald}{design-patterns.\allowbreak{}md}}) -> Implementation (MVC + Prisma + 3 GoF patterns) -> Testing \& SQA (\texttt{\textcolor{emerald}{test-plan.\allowbreak{}md}}, \texttt{\textcolor{emerald}{test-cases.\allowbreak{}md}}, \texttt{\textcolor{emerald}{sqa-plan.\allowbreak{}md}}) -> Deployment \& CI (\texttt{\textcolor{emerald}{user-manual.\allowbreak{}md}}, \texttt{\textcolor{emerald}{ci.\allowbreak{}yml}}). Verification findings (\texttt{\textcolor{emerald}{DEF-01}}, \texttt{\textcolor{emerald}{DEF-02}}) fed directly back to fix validation/layout bugs before release.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig1_waterfall.png}
+  \caption{Waterfall SDLC phases with defect feedback gates.}
+\end{figure}
+
+\WellSubsection{2.2 Architecture \& Normalized Database Design}
+
+Rather than mixing SQL queries directly inside React server components, the codebase enforces a strict \textbf{MVC separation} (\texttt{\textcolor{emerald}{View -> Controller -> Service -> Domain Patterns -> Model -> Prisma/\allowbreak{}SQLite}}) backed by \textbf{6 normalized Prisma entities} (\texttt{\textcolor{emerald}{ContentIdea}}, \texttt{\textcolor{emerald}{ContentScript}}, \texttt{\textcolor{emerald}{PublishSchedule}}, \texttt{\textcolor{emerald}{PerformanceMetric}}, \texttt{\textcolor{emerald}{ContentGoal}}, \texttt{\textcolor{emerald}{Notification}}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig3_mvc.png}
+  \caption{Deliberate MVC layered architecture inside Next.js App Router.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig4_er.png}
+  \caption{Normalized 6-entity SQLite schema managed via Prisma ORM.}
+\end{figure}
+
+\WellSubsection{2.3 GoF Design Patterns (3 Patterns Across 2 Categories)}
+
+Every pattern solves a concrete maintainability problem rather than existing for decoration, and each alternative was consciously evaluated and rejected:
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.179\textwidth}>{\raggedright\arraybackslash}p{0.250\textwidth}>{\raggedright\arraybackslash}p{0.250\textwidth}>{\raggedright\arraybackslash}p{0.250\textwidth}@{}}
+  \toprule
+  \textbf{Pattern (Category)} & \textbf{Problem Solved in Wellvium} & \textbf{Core Files} & \textbf{Rejected Alternative \& Reason} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Pattern (Category)} & \textbf{Problem Solved in Wellvium} & \textbf{Core Files} & \textbf{Rejected Alternative \& Reason} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{State} \textit{(Behavioral)} & Prevents illegal lifecycle jumps (e.g., \texttt{\textcolor{emerald}{DRAFT}} directly to \texttt{\textcolor{emerald}{PUBLISHED}}, or editing \texttt{\textcolor{emerald}{ARCHIVED}} ideas) & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}state/\allowbreak{}IdeaStateContext.\allowbreak{}ts}}, concrete state classes & \texttt{\textcolor{emerald}{if/\allowbreak{}else}} switch inside service --- becomes fragile and violates Open/Closed Principle as transitions grow \\
+  \textbf{Observer} \textit{(Behavioral)} & Decouples status/goal milestones from persisting in-app alerts & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}observer/\allowbreak{}ContentEventSubject.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{InAppNotificationObserver.\allowbreak{}ts}} & Inline \texttt{\textcolor{emerald}{notificationModel.\allowbreak{}create()}} calls in every service --- tightly couples side-effects to business rules \\
+  \textbf{Factory Method} \textit{(Creational)} & Encapsulates type-specific defaults, validation, and progress math for 3 goal kinds & \texttt{\textcolor{emerald}{src/\allowbreak{}patterns/\allowbreak{}factory/\allowbreak{}GoalFactory.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{creators/\allowbreak{}*.\allowbreak{}ts}} & Monolithic \texttt{\textcolor{emerald}{switch(goalType)}} inside \texttt{\textcolor{emerald}{goalService.\allowbreak{}ts}} --- mixes strategy calculation with persistence \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig5_state.png}
+  \caption{Behavioral State Pattern enforcing IdeaStatus lifecycle guards.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig6_patterns.png}
+  \caption{Behavioral Observer \& Creational Factory Method UML structure.}
+\end{figure}
+
+\WellSubsection{2.4 TDD, Dependency Mocking (\texttt{\textcolor{emerald}{vi.mock}}) \& E2E Strategy}
+
+\begin{itemize}
+  \item \textbf{Test-Driven Development (Module 5 --- Goals):} In accordance with the project's TDD discipline, failing unit and service tests (\texttt{\textcolor{emerald}{tests/\allowbreak{}unit/\allowbreak{}goalFactory.\allowbreak{}test.\allowbreak{}ts}} and \texttt{\textcolor{emerald}{tests/\allowbreak{}unit/\allowbreak{}goalService.\allowbreak{}test.\allowbreak{}ts}}) were authored first to define \texttt{\textcolor{emerald}{VideoCountCreator}}, \texttt{\textcolor{emerald}{ViewMilestoneCreator}}, and \texttt{\textcolor{emerald}{PublishStreakCreator}} rules, then minimal code was implemented until tests passed green.
+  \item \textbf{Database Isolation via Mocks:} Controller and service unit suites use Vitest's \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} (\texttt{\textcolor{emerald}{tests/\allowbreak{}unit/\allowbreak{}ideaService.\allowbreak{}mock.\allowbreak{}test.\allowbreak{}ts}}, \texttt{\textcolor{emerald}{tests/\allowbreak{}unit/\allowbreak{}ideaController.\allowbreak{}test.\allowbreak{}ts}}) to stub \texttt{\textcolor{emerald}{ideaModel}}, \texttt{\textcolor{emerald}{scriptModel}}, and \texttt{\textcolor{emerald}{prisma}}, verifying error handling, domain rules, and HTTP \texttt{\textcolor{emerald}{400}}/\texttt{\textcolor{emerald}{404}} status mapping in milliseconds without touching SQLite on disk.
+  \item \textbf{Browser E2E (Selenium Role via Playwright):} For full browser verification matching sessional E2E coverage, \textbf{Playwright} (\texttt{\textcolor{emerald}{tests/\allowbreak{}e2e/\allowbreak{}wellvium.\allowbreak{}spec.\allowbreak{}ts}}) drives headless Chromium through the complete user journey (Idea -> Script -> Schedule -> Publish -> Analytics -> Goal -> Notification -> Dashboard) with zero page errors. Section 3 explains why Playwright was chosen over Selenium WebDriver.
+\end{itemize}
+
+\WellSubsection{2.5 Configuration Management (Git / GitHub) \& CI Pipeline}
+
+\begin{itemize}
+  \item Feature development used dedicated branches (\texttt{\textcolor{emerald}{feature/\allowbreak{}factory-pattern-and-mocks}}, \texttt{\textcolor{emerald}{feature/\allowbreak{}publishing-goals}}, \texttt{\textcolor{emerald}{feature/\allowbreak{}github-actions-ci}}) merged via Pull Requests into \texttt{\textcolor{emerald}{main}}.
+  \item A real merge conflict was encountered and resolved cleanly in \texttt{\textcolor{emerald}{README.\allowbreak{}md}} (\texttt{\textcolor{emerald}{56aa8bb}}) rather than force-overwriting either branch.
+  \item \textbf{CI Workflow (\texttt{\textcolor{emerald}{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}}):} Automatically runs \texttt{\textcolor{emerald}{npm ci}}, \texttt{\textcolor{emerald}{npx prisma generate}}, \texttt{\textcolor{emerald}{npm run typecheck}}, \texttt{\textcolor{emerald}{npm run lint}}, and \texttt{\textcolor{emerald}{npm run test}} on every push and pull request to \texttt{\textcolor{emerald}{main}}.
+\end{itemize}
+
+\WellSection{3. New Tools \& Techniques (4 Marks)}
+
+To strengthen quality beyond standard unit tests, two modern engineering tools were learned and integrated directly into the repository:
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.229\textwidth}>{\raggedright\arraybackslash}p{0.351\textwidth}>{\raggedright\arraybackslash}p{0.351\textwidth}@{}}
+  \toprule
+  \textbf{Dimension} & \textbf{Adopted Tool: \textbf{Playwright Test} (vs. \textbf{Selenium WebDriver})} & \textbf{Adopted Tool: \textbf{GitHub Actions CI} (vs. \textbf{Manual Local / Self-Hosted Jenkins})} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Dimension} & \textbf{Adopted Tool: \textbf{Playwright Test} (vs. \textbf{Selenium WebDriver})} & \textbf{Adopted Tool: \textbf{GitHub Actions CI} (vs. \textbf{Manual Local / Self-Hosted Jenkins})} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{Reason for Choice} & Next.js App Router uses client hydration and async fetches; auto-waiting eliminates flaky \texttt{\textcolor{emerald}{sleep()}} calls. & Zero infrastructure overhead; triggers automatically on Pull Requests right alongside GitHub branch history. \\
+  \textbf{Comparison vs. Alternative} & \textbf{Selenium} requires separate browser driver versioning, explicit waits (\texttt{\textcolor{emerald}{WebDriverWait}}), and external dev-server startup scripts. Playwright bundles Chromium binaries and provides a native \texttt{\textcolor{emerald}{webServer}} hook. & \textbf{Local-only checks} invite "works on my machine" regressions; \textbf{Jenkins} requires Java server setup and manual webhook tunneling outside local LAN. \\
+  \textbf{Real Use in Project} & \texttt{\textcolor{emerald}{playwright.\allowbreak{}config.\allowbreak{}ts}} \& \texttt{\textcolor{emerald}{tests/\allowbreak{}e2e/\allowbreak{}wellvium.\allowbreak{}spec.\allowbreak{}ts}} run a 10-step real Chromium workflow against an isolated \texttt{\textcolor{emerald}{prisma/\allowbreak{}e2e.\allowbreak{}db}} on port \texttt{\textcolor{emerald}{3100}}. & \texttt{\textcolor{emerald}{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}} enforces TypeScript, ESLint, Prisma generation, and all 24 Vitest tests on every PR/push. \\
+\end{longtable}
+\endgroup
+
+\WellSection{4. Self-Directed Learning --- Core CO4 (5 Marks)}
+
+\WellSubsection{4.1 Key Engineering Challenges Analyzed}
+
+\begin{enumerate}
+  \item \textbf{Enforcing Strict MVC Inside Next.js App Router:} Standard Next.js tutorials mix Prisma directly into UI Server Components. Keeping \texttt{\textcolor{emerald}{app/\allowbreak{}api}} routes as thin adapters into \texttt{\textcolor{emerald}{controllers/\allowbreak{}}} -> \texttt{\textcolor{emerald}{services/\allowbreak{}}} -> \texttt{\textcolor{emerald}{models/\allowbreak{}}} made pure \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} unit testing possible without booting Next.js.
+  \item \textbf{Database \& Port Isolation During E2E Testing:} Early E2E runs risked mutating the developer's \texttt{\textcolor{emerald}{prisma/\allowbreak{}dev.\allowbreak{}db}} and colliding with port \texttt{\textcolor{emerald}{3000}}. Isolating Playwright to port \texttt{\textcolor{emerald}{3100}} (\texttt{\textcolor{emerald}{E2E\_PORT}}) and seeding a dedicated \texttt{\textcolor{emerald}{prisma/\allowbreak{}e2e.\allowbreak{}db}} solved both cleanly.
+  \item \textbf{Offline Build Portability \& Windows Tooling:} \texttt{\textcolor{emerald}{next/\allowbreak{}font/\allowbreak{}google}} caused build failure (\texttt{\textcolor{emerald}{DEF-01}} equivalent risk) in offline environments, and PowerShell script policy blocked \texttt{\textcolor{emerald}{npm.\allowbreak{}ps1}}. Switching to self-hosted system serif/sans font stacks and invoking \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd}} stabilized offline builds (\texttt{\textcolor{emerald}{17/\allowbreak{}17}} routes).
+  \item \textbf{Resolving Real Git Merge Conflicts:} Modifying \texttt{\textcolor{emerald}{README.\allowbreak{}md}} concurrently on \texttt{\textcolor{emerald}{main}} and \texttt{\textcolor{emerald}{feature/\allowbreak{}github-actions-ci}} taught manual \texttt{\textcolor{emerald}{<<<<<<<}} / \texttt{\textcolor{emerald}{>>>>>>>}} conflict inspection and verified post-merge tests before committing \texttt{\textcolor{emerald}{56aa8bb}}.
+\end{enumerate}
+
+\WellSubsection{4.2 Chronological Learning Log}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.090\textwidth}>{\raggedright\arraybackslash}p{0.262\textwidth}>{\raggedright\arraybackslash}p{0.262\textwidth}>{\raggedright\arraybackslash}p{0.317\textwidth}@{}}
+  \toprule
+  \textbf{Phase / Date} & \textbf{Topic Learned} & \textbf{Resource Used} & \textbf{Challenge \& Concrete Outcome} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Phase / Date} & \textbf{Topic Learned} & \textbf{Resource Used} & \textbf{Challenge \& Concrete Outcome} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Milestone 1--2 & Waterfall SRS, ER \& GoF Patterns & RUET CSE 3206 Notes \& Refactoring.Guru & Mapped \texttt{\textcolor{emerald}{State}}, \texttt{\textcolor{emerald}{Observer}}, and \texttt{\textcolor{emerald}{Factory Method}} onto 6 Prisma entities without circular dependencies \\
+  Milestone 3--4 & Prisma ORM \& Next.js MVC Separation & Prisma Official Docs & Separated Zod controller validation from Prisma persistence so services stay testable \\
+  Milestone 5 & Vitest \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} \& TDD Workflow & Vitest Docs (\texttt{\textcolor{emerald}{vitest.\allowbreak{}dev}}) & Fixed \texttt{\textcolor{emerald}{DEF-01}} (invalid future-date handling) \& \texttt{\textcolor{emerald}{DEF-02}} (UI overflow) caught during early unit/integration passes \\
+  Milestone 6 & Git Branches, Conflict Resolution \& CI & Pro Git Book \& GitHub Docs & Resolved conflict in \texttt{\textcolor{emerald}{README.\allowbreak{}md}} (\texttt{\textcolor{emerald}{56aa8bb}}) and configured \texttt{\textcolor{emerald}{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}} \\
+  Milestone 7 & Playwright E2E Isolation \& UI Polish & Playwright Docs (\texttt{\textcolor{emerald}{playwright.\allowbreak{}dev}}) & Built isolated \texttt{\textcolor{emerald}{e2e.\allowbreak{}db}} flow on port \texttt{\textcolor{emerald}{3100}}; redesigned UI into clean Editorial Studio theme \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{4.3 Honest Evaluation of Learning Resources}
+
+\begin{itemize}
+  \item \textbf{Official Documentation (\texttt{\textcolor{emerald}{playwright.\allowbreak{}dev}}, \texttt{\textcolor{emerald}{prisma.\allowbreak{}io}}, \texttt{\textcolor{emerald}{vitest.\allowbreak{}dev}}):} Highest accuracy. Playwright's \texttt{\textcolor{emerald}{webServer}} configuration reference solved server startup deterministically in one read.
+  \item \textbf{Community Blogs \& AI Coding Assistance:} Helpful for accelerating boilerplate setup and CSS styling ideas, \textbf{but misleading on architectural boundaries}---several suggestions initially placed Prisma queries directly in UI components and recommended \texttt{\textcolor{emerald}{next/\allowbreak{}font/\allowbreak{}google}} (which fails offline). Manually reading error stack traces and enforcing our MVC checklist caught those issues early.
+\end{itemize}
+
+\WellSubsection{4.4 Reflection Essay}
+
+Building Wellvium Content Planner shifted my view of software engineering from "making pages work" to designing systems whose behavior remains predictable under change. Following the Waterfall phases forced me to finalize all 29 functional requirements and the six-entity relational schema before writing route handlers, which prevented costly database rewrites later. Separating Controllers, Services, and Models inside Next.js App Router was initially slower than writing direct queries, yet it paid off during testing: mocking \texttt{\textcolor{emerald}{ideaModel}} and \texttt{\textcolor{emerald}{prisma}} with Vitest \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} let 24 unit tests execute in seconds. Writing Goal Factory tests first under TDD clarified edge cases---such as zero-division streaks and milestone capping---before any UI existed. Self-directed learning of Playwright and GitHub Actions taught me how automated browser checks and CI workflows turn manual checklists into repeatable engineering guarantees. Overall, integrating version-control discipline, pattern trade-offs, and isolated verification prepared me well for collaborative production software work.
+
+\WellSection{5. Product Quality, Verified Metrics, Git Evidence \& Viva Readiness (4 Marks)}
+
+\WellSubsection{5.1 Verified Quality \& Test Results}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.258\textwidth}>{\raggedright\arraybackslash}p{0.249\textwidth}>{\raggedright\arraybackslash}p{0.424\textwidth}@{}}
+  \toprule
+  \textbf{Verification Check} & \textbf{Command Executed} & \textbf{Observed Result} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Verification Check} & \textbf{Command Executed} & \textbf{Observed Result} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \textbf{TypeScript Static Check} & \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run typecheck}} & \texttt{\textcolor{emerald}{0}} type errors \\
+  \textbf{ESLint Code Quality} & \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run lint}} & \texttt{\textcolor{emerald}{0}} warnings, \texttt{\textcolor{emerald}{0}} errors \\
+  \textbf{Unit, Mock \& TDD Suite} & \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:coverage}} & \textbf{8/8 files, 24/24 tests PASSED} (\texttt{\textcolor{emerald}{86.\allowbreak{}45\%}} Stmts overall; \texttt{\textcolor{emerald}{89.\allowbreak{}39\%}} Services; \texttt{\textcolor{emerald}{100\%}} Factory \& State core) \\
+  \textbf{Production Offline Build} & \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run build}} & \texttt{\textcolor{emerald}{17/\allowbreak{}17}} Next.js routes compiled cleanly offline \\
+  \textbf{Playwright Chromium E2E} & \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:e2e}} & \textbf{1/1 PASSED} (\texttt{\textcolor{emerald}{1.\allowbreak{}2m}} run on port \texttt{\textcolor{emerald}{3100}}, \texttt{\textcolor{emerald}{0}} page errors) \\
+\end{longtable}
+\endgroup
+
+\WellSubsection{5.2 Key Git History \& Evidence Checklist}
+
+\noindent\fcolorbox{bordergray}{mintbg}{\parbox{0.97\textwidth}{\footnotesize
+\texttt{14cfea0\ \ chore:\ initialize\ Wellvium\ Content\ Planner\ repository\ structure}\\
+\texttt{01e7ca3\ \ docs:\ complete\ phase\ 2\ system\ design,\ pattern\ specs,\ and\ test\ plans}\\
+\texttt{0f98bb9\ \ feat(patterns):\ implement\ State\ and\ Observer\ domain\ patterns}\\
+\texttt{ece429e\ \ fix(sqa):\ resolve\ DEF-01\ validation\ edge\ case\ and\ DEF-02\ overflow}\\
+\texttt{5ead663\ \ Merge\ pull\ request\ \#1\ from\ feature/factory-pattern-and-mocks}\\
+\texttt{1858895\ \ Merge\ pull\ request\ \#2\ from\ feature/publishing-goals}\\
+\texttt{56aa8bb\ \ Merge\ branch\ 'feature/github-actions-ci'\ (resolved\ README.md\ conflict)}\\
+\texttt{48c44df\ \ feat(ui):\ redesign\ editorial\ studio\ UI\ and\ add\ CSE\ 3206\ project\ report}
+}}
+
+\WellSubsection{5.3 Viva \& Live Demo Talking Points}
+
+\begin{enumerate}
+  \item \textbf{Architecture Demo:} Show \texttt{\textcolor{emerald}{src/\allowbreak{}app/\allowbreak{}api/\allowbreak{}ideas/\allowbreak{}route.\allowbreak{}ts}} calling \texttt{\textcolor{emerald}{ideaController}} -> \texttt{\textcolor{emerald}{ideaService}} -> \texttt{\textcolor{emerald}{ideaModel}} (\texttt{\textcolor{emerald}{prisma}}).
+  \item \textbf{Design Patterns:} Walk through illegal state transition HTTP \texttt{\textcolor{emerald}{400}} in \texttt{\textcolor{emerald}{IdeaStateContext.\allowbreak{}ts}} and \texttt{\textcolor{emerald}{GoalCreatorRegistry}} in \texttt{\textcolor{emerald}{GoalFactory.\allowbreak{}ts}}.
+  \item \textbf{TDD \& Mocking:} Run \texttt{\textcolor{emerald}{npm.\allowbreak{}cmd run test:coverage}} live to demonstrate sub-second \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} isolation.
+  \item \textbf{Live App Walkthrough:} Create an Idea -> attach a Versioned Script -> Schedule Slot -> Mark Published -> Inspect Analytics Recharts \& Observer Notification -> Check Goal Progress.
+\end{enumerate}
+
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.96\textwidth}{%
+  \vspace{0.6em}\centering
+  \textbf{\textcolor{emerald}{[ INSERT SCREENSHOT HERE: GitHub PRs, Conflict Merge \& Green CI ]}}\\[0.35em]
+  {\small Capture: GitHub Pull Request history, README.md merge commit (56aa8bb), and passing GitHub Actions CI run.}\\[0.25em]
+  {\footnotesize\texttt{\textcolor{muted}{Recommended source folder: evidence/\allowbreak{}03-implementation/\allowbreak{}git-github/\allowbreak{}}}}\\[0.4em]
+  % \includegraphics[width=0.9\textwidth]{../evidence/03-implementation/git-github/...}
+  \vspace{0.5em}
+}}
+\vspace{0.8em}
+
+\noindent\fcolorbox{emerald}{mintbg}{\parbox{0.96\textwidth}{%
+  \vspace{0.6em}\centering
+  \textbf{\textcolor{emerald}{[ INSERT SCREENSHOT HERE: Test Coverage \& Final Editorial Studio UI ]}}\\[0.35em]
+  {\small Capture: Terminal screenshot of Vitest coverage (24/24 passed) + live browser screenshot of Dashboard / Publishing / Goals.}\\[0.25em]
+  {\footnotesize\texttt{\textcolor{muted}{Recommended source folder: evidence/\allowbreak{}04-testing/\allowbreak{} \& evidence/\allowbreak{}06-final-application/\allowbreak{}}}}\\[0.4em]
+  % \includegraphics[width=0.9\textwidth]{../evidence/04-testing/ & evidence/06-final-application/...}
+  \vspace{0.5em}
+}}
+\vspace{0.8em}
+
+\WellSection{6. Realistic Future Plan (2 Marks)}
+
+Based directly on the architectural and testing lessons learned in this project, my realistic next-skill plan covers four focused steps:
+
+\begin{enumerate}
+  \item \textbf{PostgreSQL \& Multi-Tenant Authentication (Next 4 Weeks):} Migrate from single-user local SQLite to PostgreSQL with session-based authentication and role permissions, building on Prisma schema modeling learned here.
+  \item \textbf{API Contract \& Mutation Testing (Weeks 5--6):} Complement \texttt{\textcolor{emerald}{vi.\allowbreak{}mock}} unit tests with schema contract validation and Stryker mutation testing so test quality is measured beyond line coverage.
+  \item \textbf{Structured Observability \& Logging (Weeks 7--8):} Replace basic console error handling in controllers with structured JSON logs and latency metrics using OpenTelemetry.
+  \item \textbf{Containerized Deployment (Month 3):} Package Next.js and Prisma migrations into Docker Compose + automated GitHub Actions release builds to deepen DevOps skills beyond local \texttt{\textcolor{emerald}{next build}}.
+\end{enumerate}
+
+\end{document}
