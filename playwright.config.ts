@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 import path from "path";
 
 const e2eDbUrl = `file:${path.resolve(__dirname, "prisma/e2e.db").replace(/\\/g, "/")}`;
+const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -25,7 +26,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm.cmd run dev -- --port 3000",
+    command: `${npmBin} run dev -- --port 3000`,
     url: "http://127.0.0.1:3000/dashboard",
     reuseExistingServer: false,
     timeout: 120000,

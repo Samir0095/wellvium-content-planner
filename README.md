@@ -29,8 +29,8 @@ It manages the complete workflow across **YouTube Shorts**, **Facebook Reels**, 
 - **Frontend (View):** Next.js (App Router), React, TypeScript, Tailwind CSS, DaisyUI, Recharts
 - **Backend (Controller / Service / Model):** Next.js Route Handlers, TypeScript Service & Model Layers
 - **Database & ORM:** SQLite + Prisma ORM
-- **Testing:** Vitest, React Testing Library, Playwright
-- **Version Control:** Git & GitHub
+- **Testing:** Vitest, React Testing Library, Playwright (E2E)
+- **CI/CD & Version Control:** GitHub Actions (`.github/workflows/ci.yml`), Git & GitHub (`feature/*` branches + Pull Requests)
 
 ---
 
