@@ -12,6 +12,7 @@ const testDbPath = vi.hoisted(() => {
 
 import { analyticsController } from "@/controllers/analyticsController";
 import { dashboardController, notificationController } from "@/controllers/dashboardController";
+import { goalController } from "@/controllers/goalController";
 import { ideaController } from "@/controllers/ideaController";
 import { publishingController } from "@/controllers/publishingController";
 import { scriptController } from "@/controllers/scriptController";
@@ -35,6 +36,7 @@ describe("Integration Tests — Controllers, Services, Patterns & SQLite DB", ()
 
   beforeEach(async () => {
     await prisma.notification.deleteMany();
+    await prisma.publishingGoal.deleteMany();
     await prisma.performanceMetric.deleteMany();
     await prisma.publication.deleteMany();
     await prisma.script.deleteMany();
@@ -391,5 +393,80 @@ describe("Integration Tests — Controllers, Services, Patterns & SQLite DB", ()
     // Confirm delete removes idea cleanly
     const delRes = await ideaController.remove(String(idea.id));
     expect(delRes.status).toBe(200);
+  });
+
+  it("TC-29: evaluates Publishing Goals, 5-pillar balance, and deduplicated GOAL_ACHIEVED notifications", async () => {
+    const idea = (
+      await (
+        await ideaController.create(
+          jsonReq("http://localhost/api/ideas", "POST", {
+            title: "Goal Tracking Video",
+            category: "Sleep & Recovery",
+            priority: "HIGH",
+          })
+        )
+      ).json()
+    ).idea;
+
+    await ideaController.transition(
+      jsonReq("http://localhost", "PATCH", { targetStatus: "SCRIPTED" }),
+      String(idea.id)
+    );
+    await ideaController.transition(
+      jsonReq("http://localhost", "PATCH", { targetStatus: "READY_FOR_PUBLISHING" }),
+      String(idea.id)
+    );
+
+    const pub = (
+      await (
+        await publishingController.schedule(
+          jsonReq("http://localhost/api/publications", "POST", {
+            contentIdeaId: idea.id,
+            platforms: ["YouTube Shorts"],
+            scheduledAt: new Date().toISOString(),
+          })
+        )
+      ).json()
+    ).publications[0];
+
+    await publishingController.update(
+      jsonReq("http://localhost", "PATCH", {
+        status: "PUBLISHED",
+        publishedAt: new Date().toISOString(),
+        publishedUrl: "https://youtube.com/shorts/goal-check",
+      }),
+      String(pub.id)
+    );
+
+    const today = new Date().toISOString().slice(0, 10);
+    const goalRes = await goalController.create(
+      jsonReq("http://localhost/api/goals", "POST", {
+        title: "Sleep YouTube Target",
+        category: "Sleep & Recovery",
+        platform: "YouTube Shorts",
+        targetCount: 1,
+        periodStart: today,
+        periodEnd: today,
+      })
+    );
+    expect(goalRes.status).toBe(201);
+    const createdGoal = (await goalRes.json()).goal;
+
+    const overview1 = await (await goalController.overview()).json();
+    expect(overview1.goals).toHaveLength(1);
+    expect(overview1.goals[0].currentCount).toBe(1);
+    expect(overview1.goals[0].isAchieved).toBe(true);
+    expect(overview1.pillarBalance).toHaveLength(5);
+
+    // Calling overview twice should not create duplicate GOAL_ACHIEVED notifications
+    await goalController.overview();
+    const notifs = await (await notificationController.list()).json();
+    const goalNotifs = notifs.notifications.filter(
+      (n: { eventType: string }) => n.eventType === "GOAL_ACHIEVED"
+    );
+    expect(goalNotifs).toHaveLength(1);
+
+    const delGoalRes = await goalController.remove(String(createdGoal.id));
+    expect(delGoalRes.status).toBe(200);
   });
 });

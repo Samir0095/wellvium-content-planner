@@ -143,6 +143,33 @@ test.describe("Wellvium Content Planner — End-to-End Creator Workflow", () => 
     await page.getByRole("link", { name: "Dashboard" }).click();
     await expect(page.getByText("Total Content Ideas")).toBeVisible();
     await expect(page.getByText("10.00%").first()).toBeVisible();
+
+    // 10. TC-30: Module 5 — Create, verify progress & pillar balance, and delete a Publishing Goal
+    await page.getByRole("link", { name: "Goals" }).click();
+    await expect(page).toHaveURL(/\/goals/);
+    await expect(
+      page.getByText("Wellvium Five-Pillar Content Balance")
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "New Goal" }).click();
+    const goalDialog = page.getByRole("dialog");
+    await goalDialog.getByLabel(/Goal Title/i).fill("Brain Health Launch Goal");
+    await goalDialog
+      .getByLabel(/Pillar Filter/i)
+      .selectOption("Brain Health & Psychology");
+    await goalDialog.getByLabel(/Target Videos/i).fill("1");
+    await goalDialog.getByRole("button", { name: "Create Goal" }).click();
+
+    await expect(page.getByText("Publishing goal created.")).toBeVisible();
+    await expect(page.getByText("Brain Health Launch Goal")).toBeVisible();
+    await expect(page.getByText("1 / 1 published videos")).toBeVisible();
+    await expect(page.getByText("Achieved")).toBeVisible();
+
+    await page.getByRole("button", { name: "Delete Brain Health Launch Goal" }).click();
+    await page.getByRole("button", { name: "Confirm Delete" }).click();
+    await expect(page.getByText("Publishing goal deleted.")).toBeVisible();
+    await expect(page.getByText("Brain Health Launch Goal")).not.toBeVisible();
+
     expect(pageErrors).toEqual([]);
   });
 });

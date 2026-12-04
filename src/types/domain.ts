@@ -105,3 +105,28 @@ export interface DashboardSummaryDTO {
   notifications: NotificationDTO[];
   unreadCount: number;
 }
+
+export interface PublishingGoalDTO {
+  id: number;
+  title: string;
+  category: ContentCategory | "ALL";
+  platform: Platform | "ALL";
+  targetCount: number;
+  periodStart: string;
+  periodEnd: string;
+  notes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PublishingGoalWithProgressDTO extends PublishingGoalDTO {
+  currentCount: number;
+  progressPercentage: number;
+  isAchieved: boolean;
+}
+
+export interface PillarBalanceDTO {
+  category: ContentCategory;
+  totalIdeas: number;
+  publishedVideos: number;
+}

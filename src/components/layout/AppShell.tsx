@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   Lightbulb,
   Menu,
+  Target,
   X,
 } from "lucide-react";
 
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { href: "/scripts", label: "Scripts", icon: FileText },
   { href: "/publishing", label: "Publishing", icon: CalendarClock },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/goals", label: "Goals", icon: Target },
 ] as const;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -68,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="rounded-lg border border-slate-800 bg-slate-800/50 p-3 text-xs text-slate-400">
         <p className="font-medium text-slate-200">Single-User Local Mode</p>
-        <p className="mt-1">SQLite + MVC + State &amp; Observer Patterns</p>
+        <p className="mt-1">SQLite + MVC + State, Observer &amp; Factory</p>
       </div>
     </div>
   );
