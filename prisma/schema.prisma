@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ContentIdea {
+  id            Int            @id @default(autoincrement())
+  title         String
+  description   String         @default("")
+  category      String
+  priority      String
+  status        String         @default("IDEA")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  script        Script?
+  publications  Publication[]
+  notifications Notification[]
+
+  @@index([category])
+  @@index([status])
+}
+
+model Script {
+  id                 Int         @id @default(autoincrement())
+  contentIdeaId      Int         @unique
+  videoTitle         String
+  content            String
+  visualInstructions String
+  wpmAssumption      Int         @default(140)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  contentIdea        ContentIdea @relation(fields: [contentIdeaId], references: [id], onDelete: Cascade)
+}
+
+model Publication {
+  id            Int                 @id @default(autoincrement())
+  contentIdeaId Int
+  platform      String
+  scheduledAt   DateTime
+  publishedAt   DateTime?
+  publishedUrl  String?
+  status        String              @default("SCHEDULED")
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  contentIdea   ContentIdea         @relation(fields: [contentIdeaId], references: [id], onDelete: Cascade)
+  metrics       PerformanceMetric[]
+  notifications Notification[]
+
+  @@unique([contentIdeaId, platform])
+  @@index([status])
+  @@index([scheduledAt])
+}
+
+model PerformanceMetric {
+  id             Int         @id @default(autoincrement())
+  publicationId  Int
+  views          Int         @default(0)
+  likes          Int         @default(0)
+  comments       Int         @default(0)
+  shares         Int         @default(0)
+  engagementRate Float       @default(0)
+  recordedAt     DateTime    @default(now())
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  publication    Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@index([publicationId])
+  @@index([recordedAt])
+}
+
+model Notification {
+  id            Int          @id @default(autoincrement())
+  contentIdeaId Int?
+  publicationId Int?
+  eventType     String
+  dedupeKey     String?      @unique
+  title         String
+  message       String
+  isRead        Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+
+  contentIdea   ContentIdea? @relation(fields: [contentIdeaId], references: [id], onDelete: Cascade)
+  publication   Publication? @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@index([isRead])
+  @@index([createdAt])
+}
