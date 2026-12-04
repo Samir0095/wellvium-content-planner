@@ -15,12 +15,13 @@
 4. Nutrition & Fitness
 5. Healthy Habits & Lifestyle
 
-It manages the complete workflow across **YouTube Shorts**, **Facebook Reels**, **Instagram Reels**, and **TikTok** through **four strictly scoped functional modules**:
+It manages the complete workflow across **YouTube Shorts**, **Facebook Reels**, **Instagram Reels**, and **TikTok** through **five functional modules**:
 
 1. **Content Idea Management** (`/ideas`) — Create, edit, confirm-delete, categorize, prioritize, search, and filter ideas.
 2. **Script Management** (`/scripts`) — Write narration and scene-by-scene visual instructions linked 1-to-1 to ideas with live word count and configurable WPM duration estimation.
 3. **Publishing Tracker** (`/publishing`) — Schedule platform-specific releases (separate DB record per platform), edit schedules, mark published, and save live video URLs.
 4. **Performance Tracker** (`/analytics`) — Manually enter views, likes, comments, and shares; safely calculate Engagement Rate; compare platforms via Recharts; rank top videos; and filter by platform & date range.
+5. **Publishing Goals & Pillar Balance** (`/goals`) — Set target video counts across Wellvium pillars/platforms and monitor 5-pillar content balance.
 
 ---
 
@@ -29,8 +30,8 @@ It manages the complete workflow across **YouTube Shorts**, **Facebook Reels**, 
 - **Frontend (View):** Next.js (App Router), React, TypeScript, Tailwind CSS, DaisyUI, Recharts
 - **Backend (Controller / Service / Model):** Next.js Route Handlers, TypeScript Service & Model Layers
 - **Database & ORM:** SQLite + Prisma ORM
-- **Testing:** Vitest, React Testing Library, Playwright
-- **Version Control:** Git & GitHub
+- **Testing & Mocking:** Vitest (`vi.mock` dependency isolation + V8 coverage), React Testing Library, Playwright (E2E)
+- **Version Control:** Git & GitHub (`feature/*` branches + Pull Requests)
 
 ---
 
@@ -43,19 +44,20 @@ flowchart TB
     User(["Wellvium Owner (Browser)"])
 
     subgraph View["VIEW LAYER (Next.js Pages & React Components)"]
-        Pages["Pages: /dashboard, /ideas, /scripts, /publishing, /analytics"]
+        Pages["Pages: /dashboard, /ideas, /scripts, /publishing, /analytics, /goals"]
         UI["Components: Forms, Tables, Modals, Recharts"]
     end
 
     subgraph Controller["CONTROLLER LAYER (Route Handlers & Controllers)"]
         API["Next.js API Routes (/api/*)"]
-        Ctrl["Controllers: Idea, Script, Publishing, Analytics, Dashboard, Notification"]
+        Ctrl["Controllers: Idea, Script, Publishing, Analytics, Goal, Dashboard"]
     end
 
     subgraph Service["SERVICE & PATTERN LAYER"]
-        Svc["Services: Idea, Script, Publishing, Analytics, Dashboard"]
-        State["State Pattern: IDEA -> SCRIPTED -> READY_FOR_PUBLISHING -> PUBLISHED"]
-        Obs["Observer Pattern: ContentEventSubject -> InAppNotificationObserver"]
+        Svc["Services: Idea, Script, Publishing, Analytics, Goal, Dashboard"]
+        State["State Pattern (Behavioral): IDEA -> SCRIPTED -> READY_FOR_PUBLISHING -> PUBLISHED"]
+        Obs["Observer Pattern (Behavioral): ContentEventSubject -> InAppNotificationObserver"]
+        Fac["Factory Method (Creational): NotificationFactory -> Concrete Creators"]
     end
 
     subgraph Model["MODEL LAYER (Prisma Repositories & SQLite)"]
@@ -145,6 +147,19 @@ erDiagram
         boolean isRead
         datetime createdAt
     }
+
+    PUBLISHING_GOAL {
+        int id PK
+        string title
+        string category
+        string platform
+        int targetCount
+        datetime periodStart
+        datetime periodEnd
+        string notes
+        datetime createdAt
+        datetime updatedAt
+    }
 ```
 
 ### 3.3 State Pattern — Content Production Lifecycle
@@ -180,6 +195,29 @@ classDiagram
 
     ContentEventSubject o--> ContentObserver
     InAppNotificationObserver ..|> ContentObserver
+```
+
+### 3.5 Factory Method Pattern (Creational) — Notification Payload Creators
+
+```mermaid
+classDiagram
+    class InAppNotificationObserver {
+        +update(event: DomainEvent) Promise~void~
+    }
+    class NotificationFactory {
+        +getCreator(eventType) NotificationCreator
+        +buildPayload(event) CreateNotificationInput
+    }
+    class NotificationCreator {
+        <<abstract>>
+        +createPayload(event)* CreateNotificationInput
+    }
+    InAppNotificationObserver --> NotificationFactory
+    NotificationFactory --> NotificationCreator
+    StatusChangedNotificationCreator --|> NotificationCreator
+    PublicationPublishedNotificationCreator --|> NotificationCreator
+    DeadlineApproachingNotificationCreator --|> NotificationCreator
+    GoalAchievedNotificationCreator --|> NotificationCreator
 ```
 
 ---

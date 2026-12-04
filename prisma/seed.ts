@@ -7,6 +7,7 @@ async function main() {
   console.log("Seeding Wellvium Content Planner database...");
 
   await prisma.notification.deleteMany();
+  await prisma.publishingGoal.deleteMany();
   await prisma.performanceMetric.deleteMany();
   await prisma.publication.deleteMany();
   await prisma.script.deleteMany();
@@ -197,6 +198,29 @@ async function main() {
       message: `"${idea1.title}" moved from READY_FOR_PUBLISHING to PUBLISHED.`,
       isRead: true,
     },
+  });
+
+  await prisma.publishingGoal.createMany({
+    data: [
+      {
+        title: "Weekly Multi-Platform Consistency",
+        category: "ALL",
+        platform: "ALL",
+        targetCount: 4,
+        periodStart: daysAgo(7),
+        periodEnd: hoursFromNow(72),
+        notes: "Maintain at least 4 short-form uploads across all platforms.",
+      },
+      {
+        title: "Sleep & Recovery Pillar Focus",
+        category: "Sleep & Recovery",
+        platform: "YouTube Shorts",
+        targetCount: 1,
+        periodStart: daysAgo(7),
+        periodEnd: hoursFromNow(72),
+        notes: "Ensure weekly Sleep & Recovery presence on YouTube Shorts.",
+      },
+    ],
   });
 
   console.log("Seed completed successfully.");

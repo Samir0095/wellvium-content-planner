@@ -93,3 +93,18 @@ model Notification {
   @@index([isRead])
   @@index([createdAt])
 }
+
+model PublishingGoal {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String   @default("ALL")
+  platform    String   @default("ALL")
+  targetCount Int
+  periodStart DateTime
+  periodEnd   DateTime
+  notes       String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([periodStart, periodEnd])
+}

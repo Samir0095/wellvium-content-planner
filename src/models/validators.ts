@@ -300,3 +300,58 @@ export function validatePerformanceMetricInput(body: Record<string, unknown>): {
 
   return { publicationId, views, likes, comments, shares, recordedAt };
 }
+
+export function validateGoalInput(body: Record<string, unknown>): {
+  title: string;
+  category: ContentCategory | "ALL";
+  platform: Platform | "ALL";
+  targetCount: number;
+  periodStart: Date;
+  periodEnd: Date;
+  notes: string;
+} {
+  const title = typeof body.title === "string" ? body.title.trim() : "";
+  if (!title) {
+    throw new ValidationError("Goal title is required.");
+  }
+  if (title.length > 200) {
+    throw new ValidationError("Goal title must be 200 characters or fewer.");
+  }
+
+  const rawCategory = (body.category ?? "ALL") as string;
+  if (rawCategory !== "ALL" && !WELLVIUM_CATEGORIES.includes(rawCategory as ContentCategory)) {
+    throw new ValidationError("Invalid goal category filter.");
+  }
+
+  const rawPlatform = (body.platform ?? "ALL") as string;
+  if (rawPlatform !== "ALL" && !PLATFORMS.includes(rawPlatform as Platform)) {
+    throw new ValidationError("Invalid goal platform filter.");
+  }
+
+  const targetCount = Number(body.targetCount);
+  if (!Number.isInteger(targetCount) || targetCount <= 0) {
+    throw new ValidationError("Target count must be a positive integer.");
+  }
+
+  const periodStart = parseDateInput(body.periodStart, "periodStart");
+  let periodEnd = parseDateInput(body.periodEnd, "periodEnd");
+  if (typeof body.periodEnd === "string" && body.periodEnd.length <= 10) {
+    periodEnd = new Date(`${body.periodEnd}T23:59:59.999Z`);
+  }
+
+  if (periodStart > periodEnd) {
+    throw new ValidationError("Goal start date cannot be after end date.");
+  }
+
+  const notes = typeof body.notes === "string" ? body.notes.trim() : "";
+
+  return {
+    title,
+    category: rawCategory as ContentCategory | "ALL",
+    platform: rawPlatform as Platform | "ALL",
+    targetCount,
+    periodStart,
+    periodEnd,
+    notes,
+  };
+}
